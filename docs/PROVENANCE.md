@@ -5,7 +5,7 @@
 | 课程 | 快照 |
 | --- | --- |
 | 数学分析 | ChatGPT Site v5，原发布源码 1cc2fe591deddc7083409e229e07bb0ac5de00b2 |
-| ODE（当前） | 用户上传 ode_ch5_ch6_source_v9.zip，ChatGPT Site 保存版本 4，源码 685fcfab21c92c512e77aa76efe73fa4adb0c6d4 |
+| ODE（当前） | 用户上传 ode_ch5_ch6_source_v9.zip，ChatGPT Site 已发布版本 4，源码 685fcfab21c92c512e77aa76efe73fa4adb0c6d4 |
 | ODE（历史） | 用户上传 ode_ch5_ch6_source_v8.zip，ChatGPT Site v3，发布源码 33eb216637e080ed347c33107accbc3c0fff835a |
 
 ODE v9 仅调整 role-grid 样式（标题排版与 KaTeX 字号），教学正文、交互脚本未变；网页文件与用户上传版本一致；构建脚本的输出路径适配仓库。原始网页及生成产物同时保留，避免内容变更意外进入首个快照。
