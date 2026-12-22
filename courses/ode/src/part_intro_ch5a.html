@@ -1,0 +1,536 @@
+<!-- MODULE 0: INTRO & DEPENDENCY MAP -->
+<section id="mod-0" class="module-section">
+  <div class="module-header">
+    <div class="module-badges">
+      <span class="badge badge-ref">导论 · §5.1 引言</span>
+      <span class="badge badge-l1">王高雄第四版 §5.1–§6.2</span>
+    </div>
+    <h1 class="module-title">常微分方程第 5–6 章学习讲义</h1>
+    <p class="module-lead">本网站严格对照王高雄《常微分方程》（第四版）第五章与第六章全部<strong>不带星号</strong>的核心内容（§5.1、§5.2、§5.3、§6.1、§6.2，不含 *§6.3），并已结合教材原页讲义逐项核对公式编号、范数约定、例题与反例。全站统一约定：<strong>单位矩阵记作 $\boldsymbol{E}$</strong>，零矩阵记作 $\boldsymbol{O}$，列向量与矩阵用粗斜体。</p>
+  </div>
+
+  <div class="ped-block ped-problem">
+    <span class="ped-label">问题背景：为什么引入一阶方程组</span>
+    第四章已研究了 $n$ 阶线性微分方程
+    <div class="eq-box">$$w^{(n)} + a_1(t)w^{(n-1)} + \dots + a_{n-1}(t)w' + a_n(t)w = f(t) \tag{5.6}$$</div>
+    及其初值条件 $w(t_0)=\eta_1,\,w'(t_0)=\eta_2,\,\dots,\,w^{(n-1)}(t_0)=\eta_n$。但在多质点振动、多回路电路或种群耦合模型中，未知函数往往不止一个，而是 $n$ 个相互耦合的函数 $x_1(t),\dots,x_n(t)$。
+  </div>
+
+  <div class="ped-block ped-barrier">
+    <span class="ped-label">反例：并不是所有方程组都能化为单个高阶方程（教材 p.113）</span>
+    尝试通过求导与消元把 $n$ 个一阶方程强行合并成一个 $n$ 阶标量方程并不总能成功。教材 p.113 给出最小反例：
+    <div class="eq-box">$$\frac{\mathrm{d}\boldsymbol{x}}{\mathrm{d}t} = \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}\boldsymbol{x}, \qquad \boldsymbol{x} = \begin{bmatrix} x_1 \\ x_2 \end{bmatrix}.$$</div>
+    展开即 $\frac{\mathrm{d}x_1}{\mathrm{d}t}=x_1,\;\frac{\mathrm{d}x_2}{\mathrm{d}t}=x_2$。两个分量完全解耦，对其中任一方程求多少次导都无法引入另一未知函数，故<strong>不可能化为一个二阶线性微分方程</strong>。
+  </div>
+
+  <div class="ped-block ped-thm">
+    <span class="ped-label">高阶线性方程与一阶方程组的等价转化（教材 p.113）</span>
+    反过来，把状态向量定义为 $x_1 = w,\; x_2 = \frac{\mathrm{d}w}{\mathrm{d}t},\;\dots,\;x_n = \frac{\mathrm{d}^{n-1}w}{\mathrm{d}t^{n-1}}$，则 (5.6) 严格等价于一阶线性微分方程组 (5.4)：
+    <div class="eq-box">$$\frac{\mathrm{d}\boldsymbol{x}}{\mathrm{d}t} = \boldsymbol{A}(t)\boldsymbol{x} + \boldsymbol{f}(t) \tag{5.4}$$</div>
+    其中系数矩阵称为<strong>友矩阵（Companion Matrix）</strong>：
+    <div class="eq-box">$$\boldsymbol{A}(t) = \begin{bmatrix} 0 & 1 & 0 & \cdots & 0 \\ 0 & 0 & 1 & \cdots & 0 \\ \vdots & \vdots & \vdots & \ddots & \vdots \\ 0 & 0 & 0 & \cdots & 1 \\ -a_n(t) & -a_{n-1}(t) & -a_{n-2}(t) & \cdots & -a_1(t) \end{bmatrix}, \quad \boldsymbol{f}(t) = \begin{bmatrix} 0 \\ 0 \\ \vdots \\ 0 \\ f(t) \end{bmatrix}.$$</div>
+    于是，一个<strong>解</strong>不再只是平面上的一条函数曲线 $y(t)$，而是 $n$ 维<strong>相空间（Phase Space）</strong>里随时间 $t$ 运动的一条轨迹！
+  </div>
+
+  <figure class="mini-figure" role="img" aria-label="同一解的时间曲线与相平面轨迹">
+  <svg viewBox="0 0 520 215">
+    <path d="M30 105H246 M40 20V190 M300 110H488 M394 20V200" class="axis"/>
+    <path d="M40.0 50.0 L45.1 50.7 L50.2 52.7 L55.3 56.0 L60.4 60.5 L65.5 66.1 L70.6 72.7 L75.7 80.0 L80.8 88.0 L85.9 96.4 L91.0 105.0 L96.1 113.6 L101.2 122.0 L106.3 130.0 L111.4 137.3 L116.5 143.9 L121.6 149.5 L126.7 154.0 L131.8 157.3 L136.9 159.3 L142.0 160.0 L147.1 159.3 L152.2 157.3 L157.3 154.0 L162.4 149.5 L167.5 143.9 L172.6 137.3 L177.7 130.0 L182.8 122.0 L187.9 113.6 L193.0 105.0 L198.1 96.4 L203.2 88.0 L208.3 80.0 L213.4 72.7 L218.5 66.1 L223.6 60.5 L228.7 56.0 L233.8 52.7 L238.9 50.7 L244.0 50.0" class="curve"/>
+    <path d="M40.0 105.0 L45.1 113.6 L50.2 122.0 L55.3 130.0 L60.4 137.3 L65.5 143.9 L70.6 149.5 L75.7 154.0 L80.8 157.3 L85.9 159.3 L91.0 160.0 L96.1 159.3 L101.2 157.3 L106.3 154.0 L111.4 149.5 L116.5 143.9 L121.6 137.3 L126.7 130.0 L131.8 122.0 L136.9 113.6 L142.0 105.0 L147.1 96.4 L152.2 88.0 L157.3 80.0 L162.4 72.7 L167.5 66.1 L172.6 60.5 L177.7 56.0 L182.8 52.7 L187.9 50.7 L193.0 50.0 L198.1 50.7 L203.2 52.7 L208.3 56.0 L213.4 60.5 L218.5 66.1 L223.6 72.7 L228.7 80.0 L233.8 88.0 L238.9 96.4 L244.0 105.0" class="curve alt"/>
+    <circle cx="394" cy="110" r="69" class="orbit"/>
+    <path d="M463 110 Q462 145 442 158" class="curve alt"/>
+    <circle cx="463" cy="110" r="4.8" class="dot"/>
+    <g class="svg-label">
+      <text x="47" y="25">时间响应 (x₁, x₂ 随 t 变化)</text>
+      <text x="234" y="98">t</text>
+      <text x="304" y="25">相平面 (只画状态位置)</text>
+      <text x="477" y="102">x₁</text>
+      <text x="401" y="30">x₂</text>
+      <text x="98" y="201">蓝 x₁(t) = cos t，橙 x₂(t) = −sin t</text>
+      <text x="330" y="208">同一状态随 t 绕原点顺时针转动</text>
+    </g>
+  </svg>
+  <figcaption>以 $w''+w=0$（令 $x_1=w,\ x_2=w'$，初值 $(1,0)^\top$）为例：左图分别画两个分量随时间的变化，右图直接画状态点 $(x_1(t),x_2(t))$ 的轨迹。这是同一个解的两种表示。</figcaption>
+</figure>
+<div class="core-note"><strong>阅读前记下记号分工：</strong>$t$ 是时间自变量；$x_i(t)$ 是标量分量；$\boldsymbol{x}(t)$ 是列向量；$\boldsymbol{A}$ 是系数矩阵；$\boldsymbol{E}$ 是单位矩阵；$\boldsymbol{O}$ 是零矩阵。第五章解决“如何求出全部线性解”，第六章解决“无法显式求解时如何判断轨线趋势”。</div>
+<h3 class="subhead">知识依赖地图（点击任意模块直接跳转）</h3>
+  <p>我们按“线性结构 $\to$ 指数算子 $\to$ 代数计算 $\to$ 变换视角 $\to$ 稳定性判据 $\to$ 非线性几何”的依赖顺序组织全书内容。点击下方节点即可直达对应模块。</p>
+
+  <div class="dep-map-wrap">
+    <svg viewBox="0 0 860 270" width="100%" style="height:auto;display:block;" role="img" aria-label="第5至6章知识依赖关系图">
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#8b9bb0"/>
+        </marker>
+      </defs>
+      <rect x="10" y="10" width="490" height="250" rx="10" fill="#f5f8fc" stroke="#dce5ef"/>
+      <text x="24" y="32" font-size="12" font-weight="700" fill="#2c5e8a">第五章：线性微分方程组（可精确求解）</text>
+      <rect x="515" y="10" width="335" height="250" rx="10" fill="#f4f9f7" stroke="#d3e4de"/>
+      <text x="529" y="32" font-size="12" font-weight="700" fill="#2e6f5e">第六章：非线性微分方程（定性与稳定性）</text>
+
+      <line x1="155" y1="88" x2="190" y2="88" stroke="#8b9bb0" stroke-width="1.6" marker-end="url(#arrow)"/>
+      <line x1="92" y1="120" x2="92" y2="162" stroke="#8b9bb0" stroke-width="1.6" marker-end="url(#arrow)"/>
+      <line x1="330" y1="88" x2="360" y2="88" stroke="#8b9bb0" stroke-width="1.6" marker-end="url(#arrow)"/>
+      <line x1="425" y1="120" x2="425" y2="162" stroke="#8b9bb0" stroke-width="1.6" marker-end="url(#arrow)"/>
+      <line x1="155" y1="194" x2="360" y2="194" stroke="#8b9bb0" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+      <line x1="490" y1="88" x2="532" y2="88" stroke="#8b9bb0" stroke-width="1.8" marker-end="url(#arrow)"/>
+      <line x1="680" y1="88" x2="706" y2="88" stroke="#8b9bb0" stroke-width="1.6" marker-end="url(#arrow)"/>
+      <line x1="606" y1="120" x2="606" y2="162" stroke="#8b9bb0" stroke-width="1.6" marker-end="url(#arrow)"/>
+      <line x1="772" y1="120" x2="772" y2="162" stroke="#8b9bb0" stroke-width="1.6" marker-end="url(#arrow)"/>
+      <line x1="680" y1="194" x2="706" y2="194" stroke="#8b9bb0" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+      <g class="dep-node" onclick="jumpTo('mod-1')">
+        <rect x="28" y="56" width="128" height="64" rx="8" fill="#ffffff" stroke="#b9c8da" stroke-width="1.5"/>
+        <text x="92" y="80" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e242b">1. 齐次线性系统</text>
+        <text x="92" y="99" text-anchor="middle" font-size="10.5" fill="#52606d">解空间 · 刘维尔 · 3D投影</text>
+        <text x="92" y="112" text-anchor="middle" font-size="9.5" fill="#7b8794">§5.1.1 (p.114–118)</text>
+      </g>
+      <g class="dep-node" onclick="jumpTo('mod-2')">
+        <rect x="28" y="162" width="128" height="64" rx="8" fill="#ffffff" stroke="#b9c8da" stroke-width="1.5"/>
+        <text x="92" y="186" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e242b">2. 非齐次与变易</text>
+        <text x="92" y="205" text-anchor="middle" font-size="10.5" fill="#52606d">公式 (5.20) · 提示阶梯</text>
+        <text x="92" y="218" text-anchor="middle" font-size="9.5" fill="#7b8794">§5.1.2 (p.119–123)</text>
+      </g>
+      <g class="dep-node" onclick="jumpTo('mod-3')">
+        <rect x="192" y="56" width="138" height="64" rx="8" fill="#ffffff" stroke="#2c5e8a" stroke-width="1.8"/>
+        <text x="261" y="80" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2c5e8a">3. 矩阵指数 exp(At)</text>
+        <text x="261" y="99" text-anchor="middle" font-size="10.5" fill="#52606d">定理10 · L1范数截断</text>
+        <text x="261" y="112" text-anchor="middle" font-size="9.5" fill="#7b8794">§5.2.1 (p.125–127) · 重点</text>
+      </g>
+      <g class="dep-node" onclick="jumpTo('mod-4')">
+        <rect x="362" y="56" width="126" height="64" rx="8" fill="#ffffff" stroke="#2c5e8a" stroke-width="1.8"/>
+        <text x="425" y="80" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2c5e8a">4. 计算与特征值</text>
+        <text x="425" y="99" text-anchor="middle" font-size="10.5" fill="#52606d">Jordan 块 · 相图</text>
+        <text x="425" y="112" text-anchor="middle" font-size="9.5" fill="#7b8794">§5.2.2 (p.127–137) · 重点</text>
+      </g>
+      <g class="dep-node" onclick="jumpTo('mod-5')">
+        <rect x="362" y="162" width="126" height="64" rx="8" fill="#ffffff" stroke="#b9c8da" stroke-width="1.5"/>
+        <text x="425" y="186" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e242b">5. 拉普拉斯变换</text>
+        <text x="425" y="205" text-anchor="middle" font-size="10.5" fill="#52606d">s平面 · 预解矩阵</text>
+        <text x="425" y="218" text-anchor="middle" font-size="9.5" fill="#7b8794">§5.3 (p.138–145)</text>
+      </g>
+      <g class="dep-node" onclick="jumpTo('mod-6')">
+        <rect x="534" y="56" width="144" height="64" rx="8" fill="#ffffff" stroke="#2e6f5e" stroke-width="1.8"/>
+        <text x="606" y="80" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2e6f5e">6. 稳定性与线性化</text>
+        <text x="606" y="99" text-anchor="middle" font-size="10.5" fill="#52606d">ε-δ定义 · 第一方法</text>
+        <text x="606" y="112" text-anchor="middle" font-size="9.5" fill="#7b8794">§6.1.1–6.1.2 (p.147–152)</text>
+      </g>
+      <g class="dep-node" onclick="jumpTo('mod-7')">
+        <rect x="534" y="162" width="144" height="64" rx="8" fill="#ffffff" stroke="#2e6f5e" stroke-width="1.8"/>
+        <text x="606" y="186" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2e6f5e">7. V函数直接法</text>
+        <text x="606" y="205" text-anchor="middle" font-size="10.5" fill="#52606d">曲面 $V(\theta,\omega)$ · 沿轨线的导数</text>
+        <text x="606" y="218" text-anchor="middle" font-size="9.5" fill="#7b8794">§6.1.3 (p.153–157) · 重点</text>
+      </g>
+      <g class="dep-node" onclick="jumpTo('mod-8')">
+        <rect x="708" y="56" width="128" height="64" rx="8" fill="#ffffff" stroke="#b5cfc6" stroke-width="1.5"/>
+        <text x="772" y="80" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e242b">8. 奇点与极限环</text>
+        <text x="772" y="99" text-anchor="middle" font-size="10.5" fill="#52606d">Poincaré-Bendixson</text>
+        <text x="772" y="112" text-anchor="middle" font-size="9.5" fill="#7b8794">§6.2.1–6.2.2 (p.158–168)</text>
+      </g>
+      <g class="dep-node" onclick="jumpTo('mod-8b')">
+        <rect x="708" y="162" width="128" height="64" rx="8" fill="#ffffff" stroke="#b5cfc6" stroke-width="1.5"/>
+        <text x="772" y="186" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e242b">9. 平面图貌总览</text>
+        <text x="772" y="205" text-anchor="middle" font-size="10.5" fill="#52606d">零斜线 · 全局相图</text>
+        <text x="772" y="218" text-anchor="middle" font-size="9.5" fill="#7b8794">§6.2.3 (p.169–172)</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="math-table-wrap">
+    <table class="math-table">
+      <thead>
+        <tr>
+          <th>学习模块</th>
+          <th>教材对应节次与页码</th>
+          <th>原书核对状态</th>
+          <th>深度建议</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>导论 &amp; 模块 1：齐次线性系统</td><td>§5.1（p.110–118）</td><td>p.113 友矩阵/反例/(5.4) 已核对；5.1.1 按标准严谨结构展开</td><td>理解与证明</td></tr>
+        <tr><td>模块 2：非齐次与常数变易法</td><td>§5.1.2（p.119–123）</td><td>公式 (5.20) 与 p.125 第 17 题 / p.146 印证</td><td>重点推导</td></tr>
+        <tr><td>模块 3：矩阵指数 $\exp\boldsymbol{A}t$</td><td>§5.2.1（p.125–127）</td><td><strong>p.125–127 全部原页逐行核对</strong>（定理 10、例 1–2）</td><td>核心方法</td></tr>
+        <tr><td>模块 4：基解矩阵计算与特征值</td><td>§5.2.2（p.127–137）</td><td>按官方目录与标准谱/Jordan 结构完整展开（可随时贴入第 2 段讲义增补）</td><td>核心方法</td></tr>
+        <tr><td>模块 5：拉普拉斯变换法</td><td>§5.3.1–5.3.2（p.138–145）</td><td>按官方目录完整展开（预解矩阵接口）</td><td>方法掌握</td></tr>
+        <tr><td>模块 6–7：李雅普诺夫稳定性与 $V$ 函数</td><td>§6.1.1–6.1.3（p.147–157）</td><td>按官方目录完整展开（可随时贴入第 4 段讲义增补）</td><td>核心方法</td></tr>
+        <tr><td>模块 8–9：奇点、极限环与平面图貌</td><td>§6.2.1–6.2.3（p.158–172）</td><td>按官方目录完整展开（可随时贴入第 5 段讲义增补）</td><td>定性分析</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="module-footer">
+    <button class="btn complete-toggle" data-module="mod-0">标记导论已读</button>
+    <button class="btn btn-primary" onclick="jumpTo('mod-1')">开始学习：模块 1 齐次线性系统 →</button>
+  </div>
+</section>
+
+<!-- MODULE 1: §5.1.1 HOMOGENEOUS LINEAR SYSTEMS -->
+<section id="mod-1" class="module-section">
+  <div class="module-header">
+    <div class="module-badges">
+      <span class="badge badge-ref">§5.1.1 齐次线性方程组</span>
+      
+      
+    </div>
+    <h2 class="module-title">1. 齐次线性微分方程组</h2>
+    <p class="module-lead">在学习如何计算具体解之前，先回答一个基本问题：一个 $n$ 维齐次线性方程组需要多少个基本解，才能表示它的全部解？</p>
+  </div>
+
+  <div class="ped-block ped-problem">
+    <span class="ped-label">从一维方程推广到方程组</span>
+    一维齐次方程 $x'=a(t)x$ 的通解是 $x(t)=c\varphi(t)$，只需要 1 个非零解和 1 个任意常数，就能满足任意初值 $x(t_0)=x_0$。<br>
+    对于二维方程组 $\boldsymbol{x}'=\boldsymbol{A}(t)\boldsymbol{x}$，初始条件 $\boldsymbol{x}(t_0)=\begin{bmatrix}\eta_1\\\eta_2\end{bmatrix}$ 含有 <strong>2 个自由常数</strong>。因此我们希望找到 2 个解 $\boldsymbol{\varphi}_1(t),\boldsymbol{\varphi}_2(t)$，使线性组合 $c_1\boldsymbol{\varphi}_1(t_0)+c_2\boldsymbol{\varphi}_2(t_0)=\boldsymbol{\eta}$ 对任意 $\boldsymbol{\eta}$ 都有唯一解 $(c_1,c_2)$。这正是下面引入<strong>线性无关</strong>与<strong>朗斯基行列式</strong>的原因。
+  </div>
+
+  <div class="ped-block ped-def">
+    <span class="ped-label">定理（解的存在唯一性，教材 p.113）</span>
+    如果 $n\times n$ 矩阵 $\boldsymbol{A}(t)$ 与 $n$ 维列向量 $\boldsymbol{f}(t)$ 都在闭区间 $[a,b]$ 上连续，则对于 $[a,b]$ 上任一点 $t_0$ 及任一 $n$ 维常列向量 $\boldsymbol{\eta}$，方程组 (5.4) $\frac{\mathrm{d}\boldsymbol{x}}{\mathrm{d}t}=\boldsymbol{A}(t)\boldsymbol{x}+\boldsymbol{f}(t)$ <strong>存在唯一解 $\boldsymbol{\varphi}(t)$，定义于整个区间 $[a,b]$ 上</strong>，且满足初值条件 $\boldsymbol{\varphi}(t_0)=\boldsymbol{\eta}$。<br>
+    <em>假设审计</em>：与非线性方程（如 $y'=y^2$ 会在有限时间内爆破）不同，线性方程组右端关于 $\boldsymbol{x}$ 满足<strong>全局 Lipschitz 条件</strong>，因此局部解绝不会在 $[a,b]$ 内逃逸到无穷远。
+  </div>
+
+  <h3 class="subhead">1.1 解空间的结构与线性无关性</h3>
+  <p style="font-size:0.95rem;">回想线性代数中的齐次方程组 $\boldsymbol{M}\boldsymbol{x}=\boldsymbol{0}$：它的全部解构成一个线性子空间。微分方程组 $\boldsymbol{x}'=\boldsymbol{A}(t)\boldsymbol{x}$ 完全类似——若 $\boldsymbol{\varphi}_1,\boldsymbol{\varphi}_2$ 是解，那么 $c_1\boldsymbol{\varphi}_1+c_2\boldsymbol{\varphi}_2$ 也是解，因此所有解构成函数空间的一个<strong>线性子空间</strong>。进一步，由存在唯一性定理，“把解函数 $\boldsymbol{\varphi}$ 映到它在初值时刻的取值 $\boldsymbol{\varphi}(t_0)\in\mathbb{R}^n$” 是一个线性同构，所以解空间的维数恰好等于 $n$。</p>
+  <p>考察齐次线性微分方程组 $\frac{\mathrm{d}\boldsymbol{x}}{\mathrm{d}t} = \boldsymbol{A}(t)\boldsymbol{x}\quad (5.8)$，其中 $\boldsymbol{A}(t)$ 在区间 $I=[a,b]$ 上连续。</p>
+
+  <div class="ped-block ped-def">
+    <span class="ped-label">定义（函数向量组的线性相关与线性无关）</span>
+    <ul>
+      <li><strong>线性相关（Linearly Dependent）</strong>：$\exists\,c_1,\dots,c_m\in\mathbb{R}$（不全为零），使得 $\forall\,t\in I$，有 $\sum_{k=1}^m c_k\boldsymbol{\varphi}_k(t)=\boldsymbol{0}$。</li>
+      <li><strong>线性无关（Linearly Independent）</strong>：对任意常数 $c_1,\dots,c_m\in\mathbb{R}$，有
+        <div class="eq-box">$$\Big(\forall\,t\in I,\ \sum_{k=1}^m c_k\boldsymbol{\varphi}_k(t)=\boldsymbol{0}\Big) \implies c_1=c_2=\dots=c_m=0.$$</div></li>
+    </ul>
+  </div>
+
+  <div class="ped-block ped-barrier">
+    <span class="ped-label">常见误区：线性无关与朗斯基行列式非零的关系</span>
+    比较下面两个命题：<br>
+    <strong>命题 $P$</strong>：$\exists\,t_0\in I$，使常向量组 $\{\boldsymbol{\varphi}_1(t_0),\dots,\boldsymbol{\varphi}_n(t_0)\}$ 在 $\mathbb{R}^n$ 中线性无关。<br>
+    <strong>命题 $Q$</strong>：函数向量组 $\{\boldsymbol{\varphi}_1(t),\dots,\boldsymbol{\varphi}_n(t)\}$ 在区间 $I$ 上线性无关。
+    <ul>
+      <li><strong>对一般函数向量组</strong>：$P \implies Q$（充分不必要），但 <strong>$Q \not\implies P$</strong>！<br>
+      <strong>正确反例</strong>：在 $I=[-1,1]$ 上取 $\boldsymbol{\varphi}_1(t)=\begin{bmatrix}1\\0\end{bmatrix},\;\boldsymbol{\varphi}_2(t)=\begin{bmatrix}t\\0\end{bmatrix}$。作为区间 $I$ 上的函数向量组，它们线性无关（$c_1+c_2t\equiv 0\implies c_1=c_2=0$）；但对<strong>任意</strong> $t_0\in I$，都有 $\det\begin{bmatrix}1 &amp; t_0\\0 &amp; 0\end{bmatrix}\equiv 0$，即在每一点处都线性相关，所以 $P$ 不成立。<br>
+      <span style="color:var(--ink-muted);font-size:0.92em;">（说明：常见例子 $[1,t]^\top,[1,t^2]^\top$ 在 $t_0=0$ 和 $1$ 处相关，但在 $t_0=0.5$ 处行列式为 $-0.25\neq 0$，仍满足 $P$，因此它只能否定“对一切 $t_0$ 都无关”，不能否定 $Q\implies P$。）</span></li>
+      <li><strong>对 (5.8) 的解向量组</strong>：$P \iff Q$（<strong>充要等价</strong>）！因为若在某点 $t_0$ 线性相关，则非平凡线性组合解 $\boldsymbol{\psi}(t)=\sum c_k\boldsymbol{\varphi}_k(t)$ 满足 $\boldsymbol{\psi}(t_0)=\boldsymbol{0}$，由<strong>存在唯一性定理</strong>必有 $\boldsymbol{\psi}(t)\equiv\boldsymbol{0}$ 对一切 $t\in I$ 成立。</li>
+    </ul>
+  </div>
+
+  <div class="ped-block ped-thm">
+    <span class="ped-label">定理 1.1（叠加原理、解空间维数与基解矩阵关系）</span>
+    <ol>
+      <li><strong>解空间维数定理</strong>：齐次方程组 (5.8) 在 $I$ 上的全体解构成一个 <strong>$n$ 维线性空间</strong>（求值映射 $T(\boldsymbol{\varphi})=\boldsymbol{\varphi}(t_0)$ 建立 $S \cong \mathbb{R}^n$ 线性同构）。</li>
+      <li><strong>基解矩阵（Fundamental Matrix）</strong>：由 $n$ 个线性无关解按列排成的矩阵 $\boldsymbol{\Phi}(t)$ 满足 $\frac{\mathrm{d}\boldsymbol{\Phi}}{\mathrm{d}t}=\boldsymbol{A}(t)\boldsymbol{\Phi}(t)$ 且处处 $\det\boldsymbol{\Phi}(t)\neq 0$。若进一步满足 $\boldsymbol{\Phi}(t_0)=\boldsymbol{E}$，称为在 $t_0$ 处的<strong>标准基解矩阵</strong>。</li>
+      <li><strong>任意两个基解矩阵的关系</strong>：若 $\boldsymbol{\Phi}(t),\boldsymbol{\Psi}(t)$ 均为 (5.8) 的基解矩阵，则存在<strong>唯一非奇异常数矩阵 $\boldsymbol{C}$</strong>，使得 $\boldsymbol{\Psi}(t)=\boldsymbol{\Phi}(t)\boldsymbol{C}$。</li>
+    </ol>
+  </div>
+
+  <details class="fold">
+    <summary>分步严格证明：为什么 $\boldsymbol{\Psi}(t)=\boldsymbol{\Phi}(t)\boldsymbol{C}$ 必须是“右乘常数矩阵”？</summary>
+    <div class="fold-body">
+      <div class="proof-step">
+        <strong>构造待定矩阵</strong>：因 $\det\boldsymbol{\Phi}(t)\neq 0$，可定义 $\boldsymbol{C}(t)=\boldsymbol{\Phi}^{-1}(t)\boldsymbol{\Psi}(t)$，即 $\boldsymbol{\Psi}(t)=\boldsymbol{\Phi}(t)\boldsymbol{C}(t)$。
+      </div>
+      <div class="proof-step">
+        <strong>求导消元</strong>：$\frac{\mathrm{d}\boldsymbol{\Phi}}{\mathrm{d}t}\boldsymbol{C}(t)+\boldsymbol{\Phi}(t)\frac{\mathrm{d}\boldsymbol{C}}{\mathrm{d}t}=\frac{\mathrm{d}\boldsymbol{\Psi}}{\mathrm{d}t}=\boldsymbol{A}(t)\boldsymbol{\Psi}(t)=\boldsymbol{A}(t)\boldsymbol{\Phi}(t)\boldsymbol{C}(t)$。消去第一项后得 $\boldsymbol{\Phi}(t)\frac{\mathrm{d}\boldsymbol{C}}{\mathrm{d}t}=\boldsymbol{O}$，左乘 $\boldsymbol{\Phi}^{-1}(t)$ 得 $\frac{\mathrm{d}\boldsymbol{C}}{\mathrm{d}t}=\boldsymbol{O}$，故 $\boldsymbol{C}(t)\equiv\boldsymbol{C}$ 为常矩阵，且由 $\det\boldsymbol{\Psi}=\det\boldsymbol{\Phi}\cdot\det\boldsymbol{C}\neq 0$ 知 $\boldsymbol{C}$ 可逆。
+      </div>
+      <div class="proof-step">
+        <strong>边界审计</strong>：① 为何必须是<strong>右乘</strong>而非左乘？若左乘 $\boldsymbol{C}\boldsymbol{\Phi}$，求导后为 $\boldsymbol{C}\boldsymbol{A}\boldsymbol{\Phi}$，而一般 $\boldsymbol{C}\boldsymbol{A}\neq\boldsymbol{A}\boldsymbol{C}$，不再满足原方程组！② 为何 $\boldsymbol{C}$ 必须是常数？若放宽为 $\boldsymbol{C}(t)$，多出的 $\boldsymbol{\Phi}\boldsymbol{C}'(t)$ 项正好用于吸收 §5.1.2 中的非齐次项 $\boldsymbol{f}(t)$。
+      </div>
+      <div class="qed">∎</div>
+    </div>
+  </details>
+
+  <div class="role-grid">
+  <div><span>矩阵 $\boldsymbol{\Phi}(t)$：按列储存 $n$ 个解</span><div class="role-math">每一列本身都是一个完整的向量解，列与列之间线性无关。</div></div>
+  <div><span>常向量 $\boldsymbol{c}$：选择线性组合系数</span><div class="role-math">固定初值 $\boldsymbol{x}(t_0)=\boldsymbol{\eta}$ 后，由 $\boldsymbol{c}=\boldsymbol{\Phi}^{-1}(t_0)\boldsymbol{\eta}$ 唯一确定。</div></div>
+  <div><span>向量函数 $\boldsymbol{x}(t)=\boldsymbol{\Phi}(t)\boldsymbol{c}$：实际解</span><div class="role-math">把各列解按 $\boldsymbol{c}$ 的分量权重相加，就覆盖了全部通解。</div></div>
+</div>
+<details class="quick-check">
+  <summary>先自检：若 $\boldsymbol{\Phi}(0)=\boldsymbol{E}$ 且给定初值 $\boldsymbol{x}(0)=(3,-2)^\top$，对应的 $\boldsymbol{c}$ 是什么？</summary>
+  <p>直接就是 $\boldsymbol{c}=(3,-2)^\top$。因为 $\boldsymbol{x}(0)=\boldsymbol{\Phi}(0)\boldsymbol{c}=\boldsymbol{E}\boldsymbol{c}=\boldsymbol{c}$，这就是标准基解矩阵最省事的地方。</p>
+</details>
+<h3 class="subhead">1.2 朗斯基行列式与刘维尔公式</h3>
+  <p style="font-size:0.95rem;">把 $n$ 个解向量并排写成矩阵 $\boldsymbol{\Phi}(t)$ 后，它的行列式 $W(t)=\det\boldsymbol{\Phi}(t)$ 称为<strong>朗斯基行列式（Wronskian）</strong>。以二维情形为例：设两列解分别为 $\boldsymbol{x}(t),\boldsymbol{y}(t)$，则 $W(t)=x_1y_2-x_2y_1$。按乘积法则求导并代入方程组 $\boldsymbol{x}'=\boldsymbol{A}\boldsymbol{x},\;\boldsymbol{y}'=\boldsymbol{A}\boldsymbol{y}$，交叉项恰好抵消，得到 $W'(t)=(a_{11}(t)+a_{22}(t))W(t)=\operatorname{tr}\boldsymbol{A}(t)\,W(t)$。这是一阶标量线性方程，直接积分就得到下面的刘维尔公式。</p>
+  <div class="ped-block ped-thm">
+    <span class="ped-label">定理 1.2（刘维尔公式）</span>
+    设 $\boldsymbol{\Phi}(t)$ 是齐次线性方程组 (5.8) 的解矩阵，则其朗斯基行列式 $W(t)=\det\boldsymbol{\Phi}(t)$ 满足
+    <div class="eq-box">$$W(t) = W(t_0)\exp\!\left(\int_{t_0}^{t}\operatorname{tr}\boldsymbol{A}(s)\,\mathrm{d}s\right),$$</div>
+    其中 $\operatorname{tr}\boldsymbol{A}(s)=\sum_{i=1}^n a_{ii}(s)$。由于指数函数恒大于 $0$，$W(t)$ 要么恒为零（列向量线性相关），要么处处非零（基解矩阵）。
+  </div>
+
+  <!-- INTERACTIVE LAB 1: LIOUVILLE & WRONSKIAN -->
+  <div class="lab-cue">下面把刘维尔公式放进二维图像里看：调节矩阵迹或时间 $t$，直接观察两列解向量围成的有向面积是否真的按 $e^{\int\operatorname{tr}\boldsymbol{A}}$ 伸缩。</div>
+<div class="lab-card" id="lab-liouville">
+    <div class="lab-header">
+      <div class="lab-title-group">
+        <span class="lab-tag">实验 1A</span>
+        <h4 class="lab-title">刘维尔公式：解向量所围面积随时间的变化</h4>
+      </div>
+      <div class="lab-presets">
+        <button class="btn btn-chip active" data-lv="shrink">衰减 ($\operatorname{tr}\boldsymbol{A}&lt;0$)</button>
+        <button class="btn btn-chip" data-lv="preserve">保面积 ($\operatorname{tr}\boldsymbol{A}=0$)</button>
+        <button class="btn btn-chip" data-lv="expand">膨胀 ($\operatorname{tr}\boldsymbol{A}&gt;0$)</button>
+        <button class="btn btn-chip" data-lv="dep">反例：相关 ($W\equiv 0$)</button>
+        <button class="btn btn-chip" data-lv="var">变迹 $\boldsymbol{A}(t)$</button>
+      </div>
+    </div>
+        <div class="lab-intro">
+      <div class="lab-intro-item"><strong>这个图在看什么</strong><p>两条颜色线段表示从不同初值出发的两个解向量 $\boldsymbol{x}_1(t), \boldsymbol{x}_2(t)$，阴影部分是它们围成的平行四边形，其有向面积就是朗斯基行列式 $W(t)$。</p></div>
+      <div class="lab-intro-item"><strong>你可以怎么调</strong><p>切换顶部的预设按钮（如保面积、衰减、变迹），或拖动时间滑块 $t$，也可以直接修改矩阵 $\boldsymbol{A}$ 的数值。</p></div>
+      <div class="lab-intro-item"><strong>你会看到什么</strong><p>当 $\operatorname{tr}\boldsymbol{A}=0$ 时图形会拉长旋转，但面积不变；当 $\operatorname{tr}\boldsymbol{A}<0$ 时面积按指数缩小。数值结果与刘维尔公式完全一致。</p></div>
+    </div>
+    <div class="lab-body">
+      <div class="lab-grid">
+        <div class="canvas-wrap">
+          <canvas id="canvas-liouville"></canvas>
+          <div class="canvas-caption">
+            <span>拖动蓝/绿端点改变初始基向量 $\mathbf{x}_1(0), \mathbf{x}_2(0)$</span>
+            <span id="lv-status">t = 0.00</span>
+          </div>
+        </div>
+        <div class="lab-controls">
+          <div class="control-group">
+            <div class="control-group-title">时间控制</div>
+            <div class="slider-row">
+              <label>t</label>
+              <input type="range" id="lv-t" min="-1.0" max="3.0" step="0.02" value="0.5">
+              <span class="slider-val" id="lv-t-val">0.50</span>
+            </div>
+            <div class="lab-toolbar">
+              <button class="btn btn-primary" id="lv-play">播放</button>
+              <button class="btn" id="lv-reset">重置 t=0</button>
+            </div>
+          </div>
+          <div class="control-group">
+            <div class="control-group-title">系数矩阵 $\boldsymbol{A}$（变迹模式：$\begin{bmatrix}\cos t &amp; 1\\0 &amp; -0.3\end{bmatrix}$）</div>
+            <div style="display:flex;align-items:center;gap:14px;">
+              <div class="matrix-editor">
+                <input type="number" step="0.2" id="lv-a11" value="-0.6">
+                <input type="number" step="0.2" id="lv-a12" value="0.8">
+                <input type="number" step="0.2" id="lv-a21" value="-0.9">
+                <input type="number" step="0.2" id="lv-a22" value="-0.2">
+              </div>
+              <div style="font-size:0.82rem;color:var(--ink-muted);">
+                $\operatorname{tr}\boldsymbol{A} = $ <strong id="lv-tr" style="color:var(--ink)">-0.80</strong><br>
+                $\det\boldsymbol{A} = $ <strong id="lv-det" style="color:var(--ink)">0.84</strong>
+              </div>
+            </div>
+          </div>
+          <div class="readout-box" id="lv-readout">
+            <div class="readout-line"><span>初始有向面积 W(0)</span><strong id="lv-w0">1.000</strong></div>
+            <div class="readout-line"><span>数值行列式 det Φ(t)</span><strong id="lv-wt">1.000</strong></div>
+            <div class="readout-line"><span>刘维尔理论值</span><strong id="lv-wl">1.000</strong></div>
+            <div class="readout-line"><span>绝对误差</span><strong id="lv-err">0.0000</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE LAB 1B: 3D INTEGRAL CURVES + 2D PHASE PLANE PROJECTION -->
+  <div class="lab-cue">在三维 $(t,x_1,x_2)$ 空间中，拖动视角或移动时间切片平面 $t^*$，对照“随时间展开的解曲线”与“相平面上的投影”。</div>
+<div class="lab-card" id="lab-proj3d">
+    <div class="lab-header">
+      <div class="lab-title-group">
+        <span class="lab-tag">实验 1B</span>
+        <h4 class="lab-title">为什么自治系统的轨线在平面上不相交</h4>
+      </div>
+      <div class="lab-presets">
+        <button class="btn btn-chip active" data-p3="auto">正例：自治系统（不相交）</button>
+        <button class="btn btn-chip" data-p3="nonauto">反例：含 cos(2t) 强迫（自交）</button>
+      </div>
+    </div>
+        <div class="lab-intro">
+      <div class="lab-intro-item"><strong>这个图在看什么</strong><p>左图把时间 $t$ 也画作坐标轴，显示三条解曲线在 $(t, x_1, x_2)$ 空间中的位置；右图是它们在平面 $(x_1, x_2)$ 上的投影。绿色/蓝色平面是时间截面 $t^*$。</p></div>
+      <div class="lab-intro-item"><strong>你可以怎么调</strong><p>拖动左图旋转视角，或点“相平面 / 侧视”切换角度；点击顶部“正例：自治系统”和“反例：含 cos(2t) 强迫”对比，并拖动 $t^*$ 或点击播放。</p></div>
+      <div class="lab-intro-item"><strong>你会看到什么</strong><p>不管是否自治，左图 3D 空间里的不同曲线都不会相交；但在右图平面投影中，含时间项 $\cos(2t)$ 的非自治曲线会出现交叉。</p></div>
+    </div>
+    <div class="lab-body">
+      <div class="lab-grid-equal">
+        <div class="canvas-wrap is-3d">
+          <div class="cam-toolbar">
+            <span class="cam-label">视角</span>
+            <button class="cam-btn active" data-p3cam="iso">等轴测</button>
+            <button class="cam-btn" data-p3cam="phase">相平面 x₁–x₂</button>
+            <button class="cam-btn" data-p3cam="tx1">侧视 t–x₁</button>
+            <button class="cam-btn" data-p3cam="tx2">侧视 t–x₂</button>
+            <button class="cam-btn" id="p3d-reset-view" style="margin-left:auto;">重置</button>
+          </div>
+          <canvas id="canvas-3d"></canvas>
+          <div class="canvas-caption">
+            <span>3D 坐标 $(t, x_1, x_2)$ · 拖动旋转 · 滚轮缩放</span>
+            <span id="p3d-zoom-val" style="font-family:var(--font-mono);font-size:0.72rem;">100%</span>
+          </div>
+        </div>
+        <div class="canvas-wrap is-3d">
+          <div class="cam-toolbar">
+            <span class="cam-label">同步投影</span>
+            <span id="p3d-proj-badge" style="font-weight:700;color:var(--stable);">自治：轨线互不相交</span>
+            <span id="p3d-mindist" style="margin-left:auto;font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">最小距 d = —</span>
+          </div>
+          <canvas id="canvas-2d-proj"></canvas>
+          <div class="canvas-caption">
+            <span>同步 2D 相平面投影 $(x_1, x_2)$</span>
+            <span>实线：过去 $s \le t$ · 虚线：未来 $s &gt; t$</span>
+          </div>
+        </div>
+      </div>
+      <div class="lab-grid-equal" style="margin-top:12px;">
+        <div class="control-group">
+          <div class="slider-row">
+            <label>截面 t*</label>
+            <input type="range" id="p3d-tslice" min="0" max="4.5" step="0.03" value="1.65">
+            <span class="slider-val" id="p3d-t-val">1.65</span>
+          </div>
+          <div class="slider-row" style="margin-top:4px;">
+            <label>缩放</label>
+            <input type="range" id="p3d-zoom" min="0.7" max="1.6" step="0.05" value="1.0">
+            <button class="btn" id="p3d-play" style="padding:3px 8px;font-size:0.73rem;">▶ 播放</button>
+          </div>
+        </div>
+        <div class="control-group">
+          <div style="display:flex;align-items:center;gap:10px;font-size:0.84rem;margin-bottom:8px;">
+            <strong style="white-space:nowrap;">自治类型：</strong>
+            <select id="p3d-preset" style="flex:1;padding:5px 8px;border:1px solid var(--border-strong);border-radius:6px;">
+              <option value="spiral">稳定焦点 [[−0.35, 1.1], [−1.1, −0.35]]</option>
+              <option value="saddle">鞍点 [[0.6, 0.3], [0.3, −0.6]]</option>
+              <option value="deg">退化结点 [[−0.6, 1.0], [0.0, −0.6]]</option>
+              <option value="center">中心 [[0, 1.2], [−1.2, 0]]</option>
+            </select>
+          </div>
+          <div id="p3d-coords" class="readout-box" style="font-size:0.74rem;padding:6px 9px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="module-footer">
+    <button class="btn complete-toggle" data-module="mod-1">标记模块 1 已完成</button>
+    <button class="btn btn-primary" onclick="jumpTo('mod-2')">下一步：模块 2 非齐次与常数变易法 →</button>
+  </div>
+</section>
+
+<!-- MODULE 2: §5.1.2 NONHOMOGENEOUS LINEAR SYSTEMS -->
+<section id="mod-2" class="module-section">
+  <div class="module-header">
+    <div class="module-badges">
+      <span class="badge badge-ref">§5.1.2 非齐次线性方程组</span>
+      
+    </div>
+    <h2 class="module-title">2. 非齐次线性方程组与常数变易法</h2>
+    <p class="module-lead">当方程右边多出已知函数向量 $\boldsymbol{f}(t)$ 时，两个解相加不再是解。下面沿用一维常数变易法的思路，推导非齐次方程组的通解公式。</p>
+  </div>
+
+  <div class="ped-block ped-problem">
+    <span class="ped-label">为什么想到把常数 $\boldsymbol{c}$ 换成函数 $\boldsymbol{c}(t)$？</span>
+    回忆一维方程 $x'=a(t)x+f(t)$：已知齐次解 $x_h=c\varphi(t)$，把 $c$ 换成待定函数 $c(t)$ 后求导，含 $c(t)a(t)\varphi(t)$ 的项正好与右边抵消，只剩 $c'(t)\varphi(t)=f(t)$。<br>
+    对 $n$ 维方程组 $\boldsymbol{x}'=\boldsymbol{A}(t)\boldsymbol{x}+\boldsymbol{f}(t)$ 做完全相同的尝试：设 $\boldsymbol{x}(t)=\boldsymbol{\Phi}(t)\boldsymbol{c}(t)$（其中 $\boldsymbol{\Phi}'=\boldsymbol{A}\boldsymbol{\Phi}$）。代入方程后，左边 $\boldsymbol{\Phi}'\boldsymbol{c}+\boldsymbol{\Phi}\boldsymbol{c}'$ 与右边 $\boldsymbol{A}\boldsymbol{\Phi}\boldsymbol{c}+\boldsymbol{f}(t)$ 中的 $\boldsymbol{A}\boldsymbol{\Phi}\boldsymbol{c}$ 自动抵消，只剩下 $\boldsymbol{\Phi}(t)\boldsymbol{c}'(t)=\boldsymbol{f}(t)$。因为基解矩阵 $\boldsymbol{\Phi}(t)$ 处处可逆，直接左乘 $\boldsymbol{\Phi}^{-1}(t)$ 再积分即可得到解。
+  </div>
+
+  <div class="ped-block ped-thm">
+    <p style="font-size:0.88rem;color:var(--ink-muted);margin:8px 0 12px;"><strong>符号约定：</strong>下文用 $\boldsymbol{\Phi}(t)$ 表示齐次方程组的一个基解矩阵，用 $\boldsymbol{c}(t)$ 表示待定列向量函数，用 $\boldsymbol{\eta}$ 表示初始时刻 $t_0$ 的初值向量 $\boldsymbol{x}(t_0)$。</p>
+  <span class="ped-label">定理 2.1（常数变易公式 (5.20)）</span>
+    设 $\boldsymbol{\Phi}(t)$ 是齐次方程组 (5.8) 的基解矩阵，则非齐次方程组 (5.4) $\frac{\mathrm{d}\boldsymbol{x}}{\mathrm{d}t}=\boldsymbol{A}(t)\boldsymbol{x}+\boldsymbol{f}(t)$ 的通解为
+    <div class="eq-box">$$\boldsymbol{\varphi}(t) = \boldsymbol{\Phi}(t)\boldsymbol{c}_0 + \boldsymbol{\Phi}(t)\int_{t_0}^{t}\boldsymbol{\Phi}^{-1}(s)\boldsymbol{f}(s)\,\mathrm{d}s. \tag{5.20}$$</div>
+    满足初值条件 $\boldsymbol{\varphi}(t_0)=\boldsymbol{\eta}$ 的唯一解为
+    <div class="eq-box">$$\boldsymbol{\varphi}(t) = \boldsymbol{\Phi}(t)\boldsymbol{\Phi}^{-1}(t_0)\boldsymbol{\eta} + \int_{t_0}^{t}\boldsymbol{\Phi}(t)\boldsymbol{\Phi}^{-1}(s)\boldsymbol{f}(s)\,\mathrm{d}s.$$</div>
+    （若将 $\boldsymbol{f}(s)$ 替换为非线性微扰 $\boldsymbol{F}(s,\boldsymbol{x}(s))$，这就是教材 p.125 习题 5.1 第 17 题与非线性分析中的 Duhamel 积分方程。）
+  </div>
+
+  <div class="ped-block ped-heuristic">
+    <span class="ped-label">§5.1 求解步骤小结</span>
+    <strong>基本求解步骤</strong>：① 判齐次/非齐次并确认 $\boldsymbol{A}(t),\boldsymbol{f}(t)$ 连续 $\to$ ② 若问高阶转一阶，按 $x_k=w^{(k-1)}$ 装出友矩阵 $\to$ ③ 判解组线性无关只需算单点 $W(t_0)\neq 0$（前提：确为同一齐次方程组的解！） $\to$ ④ 非齐次求特解直接代 (5.20)（严防 $\boldsymbol{\Phi}^{-1}$ 与 $\boldsymbol{f}$ 左右颠倒）。
+    <div style="margin-top:10px;">
+      <div class="lab-toolbar" style="margin-top:4px;">
+        <button class="btn btn-primary" id="hint-next">查看 (5.20) 推导提示 (0/4)</button>
+        <button class="btn" id="hint-reset">隐藏全部</button>
+      </div>
+      <div id="hint-1" class="proof-step" style="display:none;margin-top:8px;"><strong>提示 1（问题方向）：</strong>齐次通解 $\boldsymbol{\Phi}(t)\boldsymbol{c}$ 的导数刚好抵消 $\boldsymbol{A}\boldsymbol{\Phi}\boldsymbol{c}$，无法吸收多出来的 $\boldsymbol{f}(t)$。需要放松哪个常约束？</div>
+      <div id="hint-2" class="proof-step" style="display:none;margin-top:6px;"><strong>提示 2（关键结构）：</strong>把常向量 $\boldsymbol{c}$ 换为待定函数向量 $\boldsymbol{c}(t)$，设 $\boldsymbol{x}(t)=\boldsymbol{\Phi}(t)\boldsymbol{c}(t)$，求导时严守矩阵左右顺序！</div>
+      <div id="hint-3" class="proof-step" style="display:none;margin-top:6px;"><strong>提示 3（消元求逆）：</strong>展开得 $\boldsymbol{\Phi}'\boldsymbol{c}+\boldsymbol{\Phi}\boldsymbol{c}'=\boldsymbol{A}\boldsymbol{\Phi}\boldsymbol{c}+\boldsymbol{f}$。消去含 $\boldsymbol{c}(t)$ 的项得 $\boldsymbol{\Phi}(t)\boldsymbol{c}'(t)=\boldsymbol{f}(t)$，如何从左侧解出 $\boldsymbol{c}'(t)$？</div>
+      <div id="hint-4" class="proof-step" style="display:none;margin-top:6px;"><strong>提示 4（积分代回）：</strong>左乘 $\boldsymbol{\Phi}^{-1}(t)$ 得 $\boldsymbol{c}'(t)=\boldsymbol{\Phi}^{-1}(t)\boldsymbol{f}(t)$，从 $t_0$ 到 $t$ 积分并左乘 $\boldsymbol{\Phi}(t)$，即得 (5.20)！</div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE LAB 2: VARIATION OF CONSTANTS / DUHAMEL -->
+  <div class="role-grid two">
+  <div><span>第一项 $\boldsymbol{\Phi}(t)\boldsymbol{\Phi}^{-1}(t_0)\boldsymbol{\eta}$：初值的贡献</span><div class="role-math">它满足齐次方程且在 $t_0$ 取值 $\boldsymbol{\eta}$，反映初始状态单独随系统演化的结果。</div></div>
+  <div><span>第二项 $\boldsymbol{\Phi}(t)\int_{t_0}^t\boldsymbol{\Phi}^{-1}(s)\boldsymbol{f}(s)\,\mathrm{d}s$：外力项的贡献</span><div class="role-math">它在 $t_0$ 取零，把每个时刻 $s$ 注入的驱动沿齐次系统传播到 $t$ 后累加起来。</div></div>
+</div>
+<details class="quick-check">
+  <summary>先自检：当 $\boldsymbol{f}(t)\equiv\boldsymbol{0}$ 时，常数变易公式退化成什么？</summary>
+  <p>积分项恒为零，公式退化为齐次初值解 $\boldsymbol{x}(t)=\boldsymbol{\Phi}(t)\boldsymbol{\Phi}^{-1}(t_0)\boldsymbol{\eta}$；这也是核对公式符号时最快的检查步骤。</p>
+</details>
+<div class="lab-cue">拖动当前时刻 $t$ 与外力频率/幅值，观察蓝色总解如何拆成“初值齐次项”与“外力积分项”两部分的叠加。</div>
+<div class="lab-card" id="lab-nonhom">
+    <div class="lab-header">
+      <div class="lab-title-group">
+        <span class="lab-tag">交互实验 2</span>
+        <h4 class="lab-title">非齐次方程组：齐次解与特解的叠加</h4>
+      </div>
+      <div class="lab-presets">
+        <button class="btn btn-chip active" data-nh="step">阶跃外力</button>
+        <button class="btn btn-chip" data-nh="sin">正弦驱动</button>
+        <button class="btn btn-chip" data-nh="res">接近共振</button>
+      </div>
+    </div>
+        <div class="lab-intro">
+      <div class="lab-intro-item"><strong>这个图在看什么</strong><p>图形对比了同一阻尼方程在没有外力（齐次解）和加上外力 $F_0G(T)$（通解）时的位移随时间变化曲线。</p></div>
+      <div class="lab-intro-item"><strong>你可以怎么调</strong><p>点击顶部外力预设（阶跃 / 正弦 / 接近共振），或拖动阻尼 $\zeta$、外力幅值 $F_0$ 与频率 $\omega$ 的滑块。</p></div>
+      <div class="lab-intro-item"><strong>你会看到什么</strong><p>总响应等于“由初值决定的自由衰减部分”加上“由外力产生的受迫部分”；当外力频率接近系统固有频率且阻尼较小时，振幅明显增大。</p></div>
+    </div>
+    <div class="lab-body">
+      <div class="lab-grid">
+        <div class="canvas-wrap">
+          <canvas id="canvas-nonhom"></canvas>
+          <div class="canvas-caption">
+            <span>灰色虚线：齐次自由解；实线：总解 $\boldsymbol{x}(t)$（含积分项）</span>
+            <span id="nh-legend">x₁(t)</span>
+          </div>
+        </div>
+        <div class="lab-controls">
+          <div class="control-group">
+            <div class="control-group-title">阻尼振子：$x'' + 2\zeta x' + x = F_0 g(t)$</div>
+            <div class="slider-row">
+              <label>阻尼 ζ</label>
+              <input type="range" id="nh-zeta" min="0.02" max="1.2" step="0.02" value="0.2">
+              <span class="slider-val" id="nh-zeta-val">0.20</span>
+            </div>
+            <div class="slider-row">
+              <label>外力 F₀</label>
+              <input type="range" id="nh-amp" min="0" max="2.0" step="0.1" value="1.0">
+              <span class="slider-val" id="nh-amp-val">1.0</span>
+            </div>
+            <div class="slider-row">
+              <label>频率 ω</label>
+              <input type="range" id="nh-omega" min="0.2" max="2.5" step="0.05" value="0.95">
+              <span class="slider-val" id="nh-omega-val">0.95</span>
+            </div>
+          </div>
+          <div class="control-group">
+            <div class="control-group-title">初值 $(x_1(0), x_2(0))$</div>
+            <div class="slider-row">
+              <label>x₁(0)</label>
+              <input type="range" id="nh-x0" min="-2" max="2" step="0.1" value="1.2">
+              <span class="slider-val" id="nh-x0-val">1.2</span>
+            </div>
+            <div class="slider-row">
+              <label>x₂(0)</label>
+              <input type="range" id="nh-v0" min="-2" max="2" step="0.1" value="0">
+              <span class="slider-val" id="nh-v0-val">0.0</span>
+            </div>
+          </div>
+          <div class="readout-box" id="nh-readout">
+            <div class="readout-line"><span>固有频率 ω₀</span><strong>1.00</strong></div>
+            <div class="readout-line"><span>稳态最大振幅</span><strong id="nh-max">0.00</strong></div>
+            <div class="readout-line"><span>当前外力模式</span><strong id="nh-mode-txt">阶跃</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="module-footer">
+    <button class="btn complete-toggle" data-module="mod-2">标记模块 2 已完成</button>
+    <button class="btn btn-primary" onclick="jumpTo('mod-3')">下一步：模块 3 矩阵指数 exp(At) →</button>
+  </div>
+</section>

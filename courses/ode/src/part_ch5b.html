@@ -1,0 +1,638 @@
+<!-- MODULE 3: §5.2.1 MATRIX EXPONENTIAL -->
+<section id="mod-3" class="module-section">
+  <div class="module-header">
+    <div class="module-badges">
+      <span class="badge badge-ref">§5.2.1 矩阵指数函数</span>
+      
+    </div>
+    <h2 class="module-title">3. 矩阵指数 $\exp(\boldsymbol{A}t)$ 的定义与性质</h2>
+    <p class="module-lead">对于常系数齐次线性微分方程组 $\frac{\mathrm{d}\boldsymbol{x}}{\mathrm{d}t} = \boldsymbol{A}\boldsymbol{x}\quad (5.26)$，一维初值解 $x(t)=\mathrm{e}^{at}\eta$ 可以通过矩阵幂级数直接推广到矩阵空间，把标准基解矩阵锁定为 $\exp(\boldsymbol{A}t)$。</p>
+  </div>
+
+  <div class="ped-block ped-problem">
+    <span class="ped-label">从一维方程出发</span>
+    一阶标量方程 $x'=ax$ 的初值解是 $x(t)=\mathrm{e}^{at}x_0$，其中 $\mathrm{e}^{at}=1+at+\frac{(at)^2}{2!}+\cdots$。对于<strong>最简单的对角矩阵</strong> $\boldsymbol{A}=\begin{bmatrix}2&amp;0\\0&amp;-1\end{bmatrix}$，方程组拆成两个互不影响的方程 $x_1'=2x_1,\;x_2'=-x_2$，它的解可以合写为：
+    <div class="eq-box">$$\boldsymbol{x}(t)=\begin{bmatrix}\mathrm{e}^{2t}&amp;0\\0&amp;\mathrm{e}^{-t}\end{bmatrix}\begin{bmatrix}x_1(0)\\x_2(0)\end{bmatrix}.$$</div>
+    自然的问题是：如果 $\boldsymbol{A}$ 不是对角矩阵（各分量互相耦合），我们还能不能把 $\boldsymbol{A}$ 直接代进指数函数的幂级数里，用来同时组织起方程组的全部基本解？
+  </div>
+
+  <div class="ped-block ped-def">
+    <span class="ped-label">定义 3.1（矩阵指数，教材式 (5.27)）</span>
+    对任意 $n\times n$ 常数矩阵 $\boldsymbol{A}\in\mathbb{R}^{n\times n}$，仿照实数指数级数，定义矩阵指数为：
+    <div class="eq-box">$$\exp(\boldsymbol{A}t) := \sum_{k=0}^{\infty}\frac{\boldsymbol{A}^k t^k}{k!} = \boldsymbol{E} + \boldsymbol{A}t + \frac{\boldsymbol{A}^2 t^2}{2!} + \cdots + \frac{\boldsymbol{A}^k t^k}{k!} + \cdots \tag{5.27}$$</div>
+    约定 $\boldsymbol{A}^0 = \boldsymbol{E},\;0!=1$，特别地 $\exp(\boldsymbol{O})=\boldsymbol{E}$。它的每一列都对应从标准基向量出发的一个解，合起来就是标准基解矩阵。
+  </div>
+
+  <details class="fold">
+    <summary>可选拓展：为什么这个矩阵级数一定收敛？（两种矩阵范数说明）</summary>
+    <div class="fold-body">
+      <p>要证明矩阵幂级数收敛，需要给 $\boldsymbol{A}^k$ 找一个可乘的实数上界（次乘范数，满足 $\|\boldsymbol{A}\boldsymbol{B}\|\le\|\boldsymbol{A}\|\|\boldsymbol{B}\|$）。教材 p.126 使用<strong>元素绝对值之和范数</strong> $\|\boldsymbol{A}\|_1 = \sum_{i,j}|a_{ij}|$（满足 $\|\boldsymbol{E}\|_1=n$），得到优级数 $n-1+\mathrm{e}^{\|\boldsymbol{A}\|}$；数值计算中也常用<strong>Frobenius 范数</strong> $\|\boldsymbol{A}\|_F = (\sum_{i,j}a_{ij}^2)^{1/2}$（满足 $\|\boldsymbol{E}\|_F=\sqrt{n}$）。</p>
+    </div>
+  </details>
+
+  <div class="ped-block ped-example">
+    <span class="ped-label">先用线性代数算一个可对角化的例子</span>
+    如果 $\boldsymbol{A}=\boldsymbol{P}\boldsymbol{\Lambda}\boldsymbol{P}^{-1}$（其中 $\boldsymbol{\Lambda}=\operatorname{diag}(\lambda_1,\dots,\lambda_n)$），线性代数里已经知道 $\boldsymbol{A}^k=\boldsymbol{P}\boldsymbol{\Lambda}^k\boldsymbol{P}^{-1}$。把这一恒等式代进 (5.27) 的每一项，公因子 $\boldsymbol{P}$ 和 $\boldsymbol{P}^{-1}$ 可以提到求和号外面：
+    <div class="eq-box">$$\exp(\boldsymbol{A}t)=\boldsymbol{P}\left(\sum_{k=0}^\infty\frac{\boldsymbol{\Lambda}^kt^k}{k!}\right)\boldsymbol{P}^{-1}=\boldsymbol{P}\operatorname{diag}(\mathrm{e}^{\lambda_1 t},\dots,\mathrm{e}^{\lambda_n t})\boldsymbol{P}^{-1}.$$</div>
+    这就是为什么对角化在求解常系数线性微分方程组时如此直接。
+  </div>
+
+  <div class="ped-block ped-thm">
+    <span class="ped-label">定理 3.1（矩阵指数的基本性质，教材 p.126）</span>
+    对任意 $\boldsymbol{A}\in\mathbb{R}^{n\times n}$，级数 $\sum_{k=0}^{\infty}\frac{\boldsymbol{A}^k t^k}{k!}\quad (5.28)$ 在任意有限闭区间 $[-T, T]$ 上逐元素<strong>绝对且一致收敛</strong>，并满足：
+    <ol>
+      <li>$\frac{\mathrm{d}}{\mathrm{d}t}\exp(\boldsymbol{A}t) = \boldsymbol{A}\exp(\boldsymbol{A}t) = \exp(\boldsymbol{A}t)\boldsymbol{A}$，且 $\exp(\boldsymbol{O})=\boldsymbol{E}$；</li>
+      <li>它是 $\boldsymbol{x}'=\boldsymbol{A}\boldsymbol{x}$ 的唯一标准基解矩阵，初值解为 $\boldsymbol{x}(t)=\exp(\boldsymbol{A}t)\boldsymbol{\eta}$；若 $\boldsymbol{\Phi}(t)$ 为任意基解矩阵，则 $\exp(\boldsymbol{A}t)=\boldsymbol{\Phi}(t)\boldsymbol{\Phi}^{-1}(0)$。</li>
+    </ol>
+  </div>
+
+  <details class="fold">
+    <summary>分步严格证明（Frobenius 范数 + Cauchy–Schwarz + Weierstrass M 判别法）</summary>
+    <div class="fold-body">
+      <div class="proof-step">
+        <strong>思路来源：</strong>一元指数级数收敛靠的是分母 $k!$ 压过分子 $a^k T^k$；矩阵版只需给 $\boldsymbol{A}^k$ 找一个可乘的实数上界（次乘性范数），就能把 $n^2$ 个元素同时压进一元指数级数。
+      </div>
+      <div class="proof-step">
+        <strong>先验证范数次乘性：</strong>对任意两矩阵，由 Cauchy–Schwarz 不等式得
+        $$\|\boldsymbol{A}\boldsymbol{B}\|_F^2 = \sum_{i,j}\left(\sum_{l=1}^n a_{il}b_{lj}\right)^2 \le \sum_{i,j}\left(\sum_{l=1}^n a_{il}^2\right)\left(\sum_{l=1}^n b_{lj}^2\right) = \|\boldsymbol{A}\|_F^2\|\boldsymbol{B}\|_F^2.$$
+        归纳可知 $\|\boldsymbol{A}^k\|_F \le \|\boldsymbol{A}\|_F^k$（$k\ge 1$）。
+      </div>
+      <div class="proof-step">
+        <strong>再说明一致收敛与逐项求导：</strong>对任意 $|t|\le T$ 及元素位置 $(i,j)$，有 $\left|\frac{(\boldsymbol{A}^k)_{ij}t^k}{k!}\right| \le \frac{(\|\boldsymbol{A}\|_F T)^k}{k!}$。因正项级数收敛于 $\mathrm{e}^{\|\boldsymbol{A}\|_F T}&lt;\infty$，由 Weierstrass M 判别法知各元素级数在 $[-T,T]$ 上绝对且一致收敛。同理逐项求导后的级数也被 $\|\boldsymbol{A}\|_F\mathrm{e}^{\|\boldsymbol{A}\|_F T}$ 一致控制，故 $\frac{\mathrm{d}}{\mathrm{d}t}\exp(\boldsymbol{A}t)=\boldsymbol{A}\exp(\boldsymbol{A}t)=\exp(\boldsymbol{A}t)\boldsymbol{A}$。代入 $t=0$ 得 $\exp(\boldsymbol{O})=\boldsymbol{E}$；由解的唯一性知 $\boldsymbol{\Phi}(t)\boldsymbol{\Phi}^{-1}(0)=\exp(\boldsymbol{A}t)$。
+      </div>
+      <div class="qed">∎</div>
+    </div>
+  </details>
+
+  <div class="ped-block ped-barrier">
+    <span class="ped-label">注意：矩阵不可交换时指数律不成立</span>
+    比较 $\exp((\boldsymbol{A}+\boldsymbol{B})t)$ 与 $\exp(\boldsymbol{A}t)\exp(\boldsymbol{B}t)$ 的 $t^2$ 项系数：左端为 $\frac{1}{2}(\boldsymbol{A}^2+\boldsymbol{A}\boldsymbol{B}+\boldsymbol{B}\boldsymbol{A}+\boldsymbol{B}^2)$，右端为 $\frac{1}{2}\boldsymbol{A}^2+\boldsymbol{A}\boldsymbol{B}+\frac{1}{2}\boldsymbol{B}^2$，差项为 $\frac{1}{2}(\boldsymbol{B}\boldsymbol{A}-\boldsymbol{A}\boldsymbol{B})$。<br>
+    <strong>最小反例</strong>：取 $\boldsymbol{A}=\begin{pmatrix}0&amp;1\\0&amp;0\end{pmatrix},\;\boldsymbol{B}=\begin{pmatrix}0&amp;0\\1&amp;0\end{pmatrix}$（满足 $\boldsymbol{A}^2=\boldsymbol{B}^2=\boldsymbol{O}$）：
+    $$\exp(\boldsymbol{A})\exp(\boldsymbol{B})=\begin{pmatrix}1&amp;1\\0&amp;1\end{pmatrix}\begin{pmatrix}1&amp;0\\1&amp;1\end{pmatrix}=\begin{pmatrix}2&amp;1\\1&amp;1\end{pmatrix} \neq \begin{pmatrix}\cosh 1&amp;\sinh 1\\\sinh 1&amp;\cosh 1\end{pmatrix}\approx\begin{pmatrix}1.543&amp;1.175\\1.175&amp;1.543\end{pmatrix}=\exp(\boldsymbol{A}+\boldsymbol{B}).$$
+    数值计算两矩阵之差的 Frobenius 范数为 <strong>0.7517</strong>。
+  </div>
+
+  <div class="ped-block ped-thm">
+    <span class="ped-label">推论（可交换情形的指数律与常数变易公式）</span>
+    若 $\boldsymbol{A}\boldsymbol{B}=\boldsymbol{B}\boldsymbol{A}$（<strong>充分条件</strong>），由绝对收敛级数的柯西乘积与二项式定理得
+    $$\exp(\boldsymbol{A}t)\exp(\boldsymbol{B}t) = \sum_{m=0}^{\infty}\frac{t^m}{m!}\sum_{k=0}^m\binom{m}{k}\boldsymbol{A}^k\boldsymbol{B}^{m-k} = \exp\big((\boldsymbol{A}+\boldsymbol{B})t\big).$$
+    <ul>
+      <li><strong>永远可逆</strong>：因 $\boldsymbol{A}t$ 与 $-\boldsymbol{A}t$ 必交换，故 $\big(\exp(\boldsymbol{A}t)\big)^{-1}=\exp(-\boldsymbol{A}t)$。</li>
+      <li><strong>杜哈梅尔公式（Duhamel's Formula）</strong>：对 $\boldsymbol{x}'=\boldsymbol{A}\boldsymbol{x}+\boldsymbol{f}(t),\;\boldsymbol{x}(t_0)=\boldsymbol{\eta}$，取 $\boldsymbol{\Phi}(t)=\exp(\boldsymbol{A}t)$ 并把 $\boldsymbol{\Phi}^{-1}(s)=\exp(-\boldsymbol{A}s)$ 并入积分号内，立得：
+      $$\boldsymbol{x}(t) = \mathrm{e}^{\boldsymbol{A}(t-t_0)}\boldsymbol{\eta} + \int_{t_0}^t \mathrm{e}^{\boldsymbol{A}(t-s)}\boldsymbol{f}(s)\,\mathrm{d}s.$$</li>
+    </ul>
+  </div>
+
+  <!-- INTERACTIVE LAB 3: MATRIX EXPONENTIAL TRUNCATION ERROR -->
+  <div class="core-note"><strong>先抓住矩阵指数的两个最常用性质：</strong>恒有 $\exp(\boldsymbol{A}t)^{-1}=\exp(-\boldsymbol{A}t)$；只有当 $\boldsymbol{A}\boldsymbol{B}=\boldsymbol{B}\boldsymbol{A}$ 可交换时，才能直接拆开写 $\exp((\boldsymbol{A}+\boldsymbol{B})t)=\exp(\boldsymbol{A}t)\exp(\boldsymbol{B}t)$。一般矩阵不可直接照搬标量指数律。</div>
+<details class="quick-check">
+  <summary>先自检：若矩阵满足 $\boldsymbol{A}^2=\boldsymbol{O}$，计算 $\exp(\boldsymbol{A}t)$ 还需要无限求和吗？</summary>
+  <p>不需要。二次及更高次的项全部为零，因此 $\exp(\boldsymbol{A}t)=\boldsymbol{E}+\boldsymbol{A}t$ 是精确等式，后面处理重根特征值时的幂零拆分正是利用了这一点。</p>
+</details>
+<div class="lab-cue">增加幂级数截断项数 $N$，观察部分和曲线如何逐步贴合真实解，以及时间 $t$ 变大时为什么需要更多项。</div>
+<div class="lab-card" id="lab-matexp">
+    <div class="lab-header">
+      <div class="lab-title-group">
+        <span class="lab-tag">实验 3</span>
+        <h4 class="lab-title">矩阵指数的级数逼近与截断误差</h4>
+      </div>
+      <div class="lab-presets">
+        <button class="btn btn-chip active" data-me="ex2">教材例 2 直接展开</button>
+        <button class="btn btn-chip" data-me="ex2split">例 2 拆分幂零法</button>
+        <button class="btn btn-chip" data-me="rot">旋转矩阵 [[0,-1],[1,0]]</button>
+      </div>
+    </div>
+        <div class="lab-intro">
+      <div class="lab-intro-item"><strong>这个图在看什么</strong><p>用有限项部分和 $\sum_{k=0}^N \frac{(\boldsymbol{A}t)^k}{k!}$ 去逼近 $\exp(\boldsymbol{A}t)$，对比实际截断误差与教材 p.126 的理论上界。</p></div>
+      <div class="lab-intro-item"><strong>你可以怎么调</strong><p>选择不同的矩阵类型（含幂零矩阵），并拖动展开阶数 $N$ 与时间 $t$ 的滑块。</p></div>
+      <div class="lab-intro-item"><strong>你会看到什么</strong><p>随着 $N$ 增大，截断误差迅速下降且始终不超过理论上界；对于幂零矩阵，有限步后高次项全为零，部分和直接等于精确值。</p></div>
+    </div>
+    <div class="lab-body">
+      <div class="lab-grid">
+        <div class="canvas-wrap">
+          <canvas id="canvas-matexp"></canvas>
+          <div class="canvas-caption">
+            <span>$\log_{10}$ 截断误差 $\|S_N-\exp(\boldsymbol{A}t)\|_1$（蓝）vs 教材尾项上界（红虚线）</span>
+            <span id="me-status" style="font-weight:700;color:var(--stable);">实际误差 ≤ 上界</span>
+          </div>
+        </div>
+        <div class="lab-controls">
+          <div class="control-group">
+            <div class="control-group-title">截断阶数与时间</div>
+            <div class="slider-row">
+              <label>阶数 N</label>
+              <input type="range" id="me-n" min="0" max="15" step="1" value="3">
+              <span class="slider-val" id="me-n-val">3</span>
+            </div>
+            <div class="slider-row">
+              <label>时间 t</label>
+              <input type="range" id="me-t" min="-1.5" max="2.2" step="0.05" value="1.2">
+              <span class="slider-val" id="me-t-val">1.20</span>
+            </div>
+            <div class="lab-toolbar">
+              <button class="btn btn-primary" id="me-step-btn">+1 阶逼近</button>
+              <button class="btn" id="me-auto-btn">自动演示</button>
+            </div>
+          </div>
+          <div class="readout-box">
+            <div class="readout-line"><span>范数 ‖A‖₁ = Σ|a_ij|</span><strong id="me-norm">5.0</strong></div>
+            <div class="readout-line"><span>实际误差 ‖S_N − exp(At)‖₁</span><strong id="me-err">0.0000</strong></div>
+            <div class="readout-line"><span>教材尾项上界</span><strong id="me-bnd">0.0000</strong></div>
+          </div>
+          <div class="readout-box" id="me-mat-compare" style="font-size:0.78rem;line-height:1.45;">
+            精确值与部分和对比
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="module-footer">
+    <button class="btn complete-toggle" data-module="mod-3">标记模块 3 已完成</button>
+    <button class="btn btn-primary" onclick="jumpTo('mod-4')">下一步：模块 4 特征值法、重根截断与瞬态增长 →</button>
+  </div>
+</section>
+
+<!-- MODULE 4: §5.2.2 FINITE-STEP COMPUTATION & EIGENVALUE GEOMETRY -->
+<section id="mod-4" class="module-section">
+  <div class="module-header">
+    <div class="module-badges">
+      <span class="badge badge-ref">§5.2.2 常系数线性方程组的解法</span>
+      
+      
+      
+    </div>
+    <h2 class="module-title">4. 用特征值法计算基解矩阵</h2>
+    <p class="module-lead">上一节的级数 $\exp(\boldsymbol{A}t)$ 在一般情形下很难直接求和。这一节我们换个思路：先寻找沿固定方向运动的简单解，再把它们拼成通解。</p>
+  </div>
+
+  <div class="ped-block ped-problem">
+    <span class="ped-label">为什么想到试探解 $\boldsymbol{x}(t)=\mathrm{e}^{\lambda t}\boldsymbol{u}$？</span>
+    <p>对于耦合方程组 $\boldsymbol{x}'=\boldsymbol{A}\boldsymbol{x}$，最容易求的解是<strong>方向不变、只改变长度</strong>的直线运动：设想存在一个非零常向量 $\boldsymbol{u}$ 和一个纯量函数 $c(t)$，使 $\boldsymbol{x}(t)=c(t)\boldsymbol{u}$。</p>
+    <p>把它代入 $\boldsymbol{x}'=\boldsymbol{A}\boldsymbol{x}$ 得：</p>
+    <div class="eq-box">$$c'(t)\boldsymbol{u} = c(t)\boldsymbol{A}\boldsymbol{u}.$$</div>
+    <p>左侧始终沿着常向量 $\boldsymbol{u}$ 的方向，因此右侧的 $\boldsymbol{A}\boldsymbol{u}$ 也必须与 $\boldsymbol{u}$ 共线——即存在常数 $\lambda$ 使得 $\boldsymbol{A}\boldsymbol{u}=\lambda\boldsymbol{u}$（这正是特征值方程 $(\lambda\boldsymbol{E}-\boldsymbol{A})\boldsymbol{u}=\boldsymbol{0}$）。此时标量方程化为 $c'(t)=\lambda c(t)$，于是自然得到 $c(t)=\mathrm{e}^{\lambda t}$，即试探解 $\boldsymbol{x}(t)=\mathrm{e}^{\lambda t}\boldsymbol{u}$。</p>
+  </div>
+
+  <div class="role-grid two">
+  <div><span>标量函数 $e^{\lambda t}$：负责伸缩</span><div class="role-math">随时间按指数速率放大、衰减或振荡，本身满足标量方程 $g'=\lambda g$。</div></div>
+  <div><span>常向量 $\boldsymbol{u}$：负责方向</span><div class="role-math">满足 $\boldsymbol{A}\boldsymbol{u}=\lambda\boldsymbol{u}$，使矩阵作用在这个方向上不发生偏转，只剩数乘。</div></div>
+</div>
+<figure class="mini-figure" role="img" aria-label="两个实特征方向，一个伸长另一个缩短">
+  <svg viewBox="0 0 520 190">
+    <path d="M48 96H470 M260 12V178" class="axis"/>
+    <path d="M260 96H340 M260 96V32" class="curve"/>
+    <path d="M260 96H420 M260 96V64" class="curve alt"/>
+    <path d="M420 96l-12 -6v12z M260 64l-6 12h12z" class="dot"/>
+    <g class="svg-label">
+      <text x="350" y="84">特征方向 1 (λ₁ &gt; 0)：伸长</text>
+      <text x="276" y="34">特征方向 2 (λ₂ &lt; 0)：缩短</text>
+      <text x="60" y="156">蓝：初始向量 u；橙：演化后的 e^{λt}u（仍在同一条直线上）</text>
+    </g>
+  </svg>
+  <figcaption>沿实特征向量出发时，解始终停留在同一条过原点的直线上，因此高维方程组在这个方向上退化成了一元方程 $g'=\lambda g$。</figcaption>
+</figure>
+<h3 class="subhead">4.1 按特征值情况分别计算</h3>
+
+  <div class="ped-block ped-def">
+    <span class="ped-label">情形 1：可对角化矩阵（包括特征值互异的情形）</span>
+    若 $\boldsymbol{A}$ 有 $n$ 个线性无关特征向量 $\boldsymbol{u}_1,\dots,\boldsymbol{u}_n$，令 $\boldsymbol{P}=(\boldsymbol{u}_1,\dots,\boldsymbol{u}_n)$，则 $\boldsymbol{A}=\boldsymbol{P}\boldsymbol{\Lambda}\boldsymbol{P}^{-1}$。
+    解向量为 $\boldsymbol{x}_j(t)=\mathrm{e}^{\lambda_j t}\boldsymbol{u}_j$，基解矩阵 $\boldsymbol{\Psi}(t)=\boldsymbol{P}\exp(\boldsymbol{\Lambda}t)$ 满足 $\det\boldsymbol{\Psi}(0)=\det\boldsymbol{P}\neq 0$，标准基解矩阵为：
+    <div class="eq-box">$$\exp(\boldsymbol{A}t) = \boldsymbol{P}\operatorname{diag}(\mathrm{e}^{\lambda_1 t},\dots,\mathrm{e}^{\lambda_n t})\boldsymbol{P}^{-1}.$$</div>
+  </div>
+
+  <div class="ped-block ped-thm">
+    <span class="ped-label">情形 2：共轭复特征值 $\lambda = \alpha \pm \mathrm{i}\beta$（$\beta &gt; 0$）</span>
+    只需对 $\lambda=\alpha+\mathrm{i}\beta$ 求一个复特征向量 $\boldsymbol{u}=\boldsymbol{a}+\mathrm{i}\boldsymbol{b}$（$\boldsymbol{a},\boldsymbol{b}\in\mathbb{R}^n$），由欧拉公式展开复解 $\boldsymbol{z}(t)=\mathrm{e}^{(\alpha+\mathrm{i}\beta)t}(\boldsymbol{a}+\mathrm{i}\boldsymbol{b})$：
+    <div class="eq-box">$$\boldsymbol{z}(t) = \underbrace{\mathrm{e}^{\alpha t}(\boldsymbol{a}\cos\beta t - \boldsymbol{b}\sin\beta t)}_{\boldsymbol{x}_1(t)} + \mathrm{i}\underbrace{\mathrm{e}^{\alpha t}(\boldsymbol{a}\sin\beta t + \boldsymbol{b}\cos\beta t)}_{\boldsymbol{x}_2(t)}.$$</div>
+    <details class="fold" style="margin-top:8px;">
+      <summary>为什么 $\boldsymbol{x}_1(t), \boldsymbol{x}_2(t)$ 均为实解且在 $\mathbb{R}$ 上线性无关？</summary>
+      <div class="fold-body">
+        <div class="proof-step">因 $\boldsymbol{A}$ 为实矩阵，把 $\boldsymbol{z}'=\boldsymbol{A}\boldsymbol{z}$ 拆成实部与虚部比较，直接得 $\boldsymbol{x}_1'=\boldsymbol{A}\boldsymbol{x}_1,\;\boldsymbol{x}_2'=\boldsymbol{A}\boldsymbol{x}_2$。</div>
+        <div class="proof-step">在 $t=0$ 处 $\boldsymbol{x}_1(0)=\boldsymbol{a},\;\boldsymbol{x}_2(0)=\boldsymbol{b}$。反证法：若 $c_1\boldsymbol{a}+c_2\boldsymbol{b}=\boldsymbol{0}$（$c_1,c_2\in\mathbb{R}$ 不全为零），不妨设 $c_1\neq 0$，则 $\boldsymbol{a}=k\boldsymbol{b}$（$k=-c_2/c_1\in\mathbb{R}$），故 $\boldsymbol{u}=(k+\mathrm{i})\boldsymbol{b}$ 且 $\boldsymbol{b}\neq\boldsymbol{0}$。在 $\boldsymbol{A}\boldsymbol{u}=(\alpha+\mathrm{i}\beta)\boldsymbol{u}$ 两端同除以非零复数 $k+\mathrm{i}$ 得 $\boldsymbol{A}\boldsymbol{b}=(\alpha+\mathrm{i}\beta)\boldsymbol{b}$；左端为实向量，右端虚部为 $\beta\boldsymbol{b}\neq\boldsymbol{0}$（因 $\beta&gt;0$），矛盾！</div>
+        <div class="qed">∎</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="ped-block ped-barrier">
+    <span class="ped-label">进阶内容 · 情形 3：重特征值且特征向量不足（不可对角化）</span>
+    考察教材 p.133 式 (5.42) 背后的矩阵 $\boldsymbol{A}=\begin{bmatrix}2&amp;1\\-1&amp;4\end{bmatrix}$：特征方程 $\det(\lambda\boldsymbol{E}-\boldsymbol{A})=(\lambda-3)^2=0$，代数重数 $n_1=2$；但 $(\boldsymbol{A}-3\boldsymbol{E})\boldsymbol{u}=\begin{bmatrix}-1&amp;1\\-1&amp;1\end{bmatrix}\begin{bmatrix}u_1\\u_2\end{bmatrix}=\boldsymbol{0}\implies u_1=u_2$，几何重数 $\dim\ker(\boldsymbol{A}-3\boldsymbol{E})=1&lt;2$，特征向量少了一维，无法凑齐 $n$ 个 $\mathrm{e}^{\lambda t}\boldsymbol{u}$ 形式的解，也就不能相似对角化。此时回到矩阵指数，把 $\boldsymbol{A}$ 拆成标量矩阵 $\lambda\boldsymbol{E}$ 与剩余部分 $\boldsymbol{N}=\boldsymbol{A}-\lambda\boldsymbol{E}$：因为 $\lambda\boldsymbol{E}$ 与任何矩阵可交换，且 $\boldsymbol{N}$ 在有限次乘方后变为零矩阵，无穷级数就会在有限项自动终止。
+  </div>
+
+  <div class="ped-block ped-thm">
+    <span class="ped-label">定理 4.1（重特征值情形的计算公式，教材式 (5.41)）</span>
+    <strong>修正思路（强制可交换拆分）</strong>：写 $\boldsymbol{A}=\lambda_i\boldsymbol{E}+(\boldsymbol{A}-\lambda_i\boldsymbol{E})$。因为标量矩阵 $\lambda_i t\boldsymbol{E}$ 与任何矩阵可交换，套用可交换指数律得 $\exp(\boldsymbol{A}t)=\mathrm{e}^{\lambda_i t}\sum_{k=0}^\infty \frac{t^k}{k!}(\boldsymbol{A}-\lambda_i\boldsymbol{E})^k$。<br>
+    设 $\boldsymbol{A}$ 的互异特征值为 $\lambda_1,\dots,\lambda_s$，对应代数重数为 $n_1,\dots,n_s$（$\sum n_i=n$）。定义<strong>根子空间（Generalized Eigenspace）</strong> $U_i := \ker(\boldsymbol{A}-\lambda_i\boldsymbol{E})^{n_i}$，满足 $\mathbb{C}^n = U_1\oplus\cdots\oplus U_s$。于是对任意 $\boldsymbol{v}_i\in U_i$，因 $(\boldsymbol{A}-\lambda_i\boldsymbol{E})^k\boldsymbol{v}_i=\boldsymbol{0}$（$\forall k\ge n_i$），级数自动截断：
+    <div class="eq-box">$$\exp(\boldsymbol{A}t)\boldsymbol{v}_i = \mathrm{e}^{\lambda_i t}\sum_{k=0}^{n_i-1}\frac{t^k}{k!}(\boldsymbol{A}-\lambda_i\boldsymbol{E})^k\boldsymbol{v}_i.$$</div>
+    特别地，若 $\boldsymbol{A}$ 只有一个 $n$ 重特征值 $\lambda$，且存在最小正整数 $m\le n$ 使幂零矩阵 $\boldsymbol{N}:=\boldsymbol{A}-\lambda\boldsymbol{E}$ 满足 $\boldsymbol{N}^m=\boldsymbol{O}$，则得教材式 (5.41)：
+    <div class="eq-box">$$\exp(\boldsymbol{A}t) = \mathrm{e}^{\lambda t}\left[\boldsymbol{E} + t\boldsymbol{N} + \frac{t^2}{2!}\boldsymbol{N}^2 + \cdots + \frac{t^{m-1}}{(m-1)!}\boldsymbol{N}^{m-1}\right]. \tag{5.41}$$</div>
+  </div>
+
+  <div class="ped-block ped-example">
+    <span class="ped-label">例题（教材 p.133）</span>
+    <ul>
+      <li><strong>例 1（教材式 (5.42)，2×2 不可对角化矩阵）</strong>：$\boldsymbol{A}=\begin{bmatrix}2&amp;1\\-1&amp;4\end{bmatrix}$，$\lambda=3$，$\boldsymbol{N}=\boldsymbol{A}-3\boldsymbol{E}=\begin{bmatrix}-1&amp;1\\-1&amp;1\end{bmatrix}$，算得 $\boldsymbol{N}^2=\boldsymbol{O}$（$m=2$），故
+      $$\exp(\boldsymbol{A}t) = \mathrm{e}^{3t}(\boldsymbol{E}+t\boldsymbol{N}) = \mathrm{e}^{3t}\begin{bmatrix}1-t &amp; t \\ -t &amp; 1+t\end{bmatrix}. \tag{5.42}$$
+      取第 2 列 $\mathrm{e}^{3t}[t,\;1+t]^{\mathrm{T}}$ 即为 §5.3 例 6 初值 $(0,1)^{\mathrm{T}}$ 的特解。（数值核验误差：<code>0.0</code>）</li>
+      <li><strong>例 2（教材 §5.2 例 8，5×5 分块若尔当矩阵）</strong>：
+      $$\boldsymbol{A}=\begin{bmatrix}-4&amp;1&amp;0&amp;0&amp;0\\0&amp;-4&amp;1&amp;0&amp;0\\0&amp;0&amp;-4&amp;0&amp;0\\0&amp;0&amp;0&amp;-4&amp;0\\0&amp;0&amp;0&amp;0&amp;-4\end{bmatrix},\qquad \exp(\boldsymbol{A}t)=\mathrm{e}^{-4t}\begin{bmatrix}1&amp;t&amp;t^2/2&amp;0&amp;0\\0&amp;1&amp;t&amp;0&amp;0\\0&amp;0&amp;1&amp;0&amp;0\\0&amp;0&amp;0&amp;1&amp;0\\0&amp;0&amp;0&amp;0&amp;1\end{bmatrix}.$$
+      <strong>关键洞察</strong>：$\lambda=-4$ 代数重数为 $5$，但 $\boldsymbol{N}^3=\boldsymbol{O}$；最高幂次 $t^2$ 由<strong>最大若尔当块尺寸 $3$</strong> 决定，而非代数重数 $5$！（数值核验误差：<code>1.53e-16</code>）</li>
+    </ul>
+  </div>
+
+  <h3 class="subhead">4.2 解题时的四步判断流程</h3>
+  <div class="math-table-wrap">
+    <table class="math-table">
+      <thead>
+        <tr><th>步骤</th><th>动作判断</th><th>执行操作与输出形式</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>求特征方程 $\det(\lambda\boldsymbol{E}-\boldsymbol{A})=0$</td><td>列出所有互异特征值 $\lambda_i$ 及代数重数 $n_i$</td></tr>
+        <tr><td>2</td><td>若 $\lambda_i$ 为单实根</td><td>解 $(\lambda_i\boldsymbol{E}-\boldsymbol{A})\boldsymbol{u}=\boldsymbol{0}$，输出 $\mathrm{e}^{\lambda_i t}\boldsymbol{u}$</td></tr>
+        <tr><td>3</td><td>若 $\lambda=\alpha\pm\mathrm{i}\beta$ 为共轭复根</td><td>只取 $+\mathrm{i}\beta$ 求 $\boldsymbol{u}=\boldsymbol{a}+\mathrm{i}\boldsymbol{b}$，展开取实部、虚部得 2 个实解</td></tr>
+        <tr><td>4</td><td>若 $\lambda_i$ 为 $n_i$ 重根</td><td>先测 $\dim\ker(\boldsymbol{A}-\lambda_i\boldsymbol{E})$：够 $n_i$ 个仍按单根写；不够则求 $U_i=\ker(\boldsymbol{A}-\lambda_i\boldsymbol{E})^{n_i}$ 的基，代入截断公式 $\mathrm{e}^{\lambda_i t}\sum_{k=0}^{n_i-1}\frac{t^k}{k!}(\boldsymbol{A}-\lambda_i\boldsymbol{E})^k\boldsymbol{v}$</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- INTERACTIVE LAB 4: CORE 2x2 EIGENVALUE-PHASE-TIME LAB -->
+  <div class="lab-cue">切换不同矩阵参数并点击平面上的任意初值，看沿实特征方向的轨线是否保持直线，而其余轨线如何在两个特征方向之间过渡。</div>
+<div class="lab-card" id="lab-phase2d">
+    <div class="lab-header">
+      <div class="lab-title-group">
+        <span class="lab-tag">实验 4A</span>
+        <h4 class="lab-title">2×2 线性系统的特征值与相图</h4>
+      </div>
+      <div class="lab-presets">
+        <button class="btn btn-chip active" data-p2="snode">稳定结点</button>
+        <button class="btn btn-chip" data-p2="saddle">鞍点</button>
+        <button class="btn btn-chip" data-p2="sfocus">稳定焦点</button>
+        <button class="btn btn-chip" data-p2="center">中心</button>
+        <button class="btn btn-chip" data-p2="ufocus">不稳定焦点</button>
+        <button class="btn btn-chip" data-p2="jordan">退化结点(Jordan)</button>
+        <button class="btn btn-chip" data-p2="unode">不稳定结点</button>
+      </div>
+    </div>
+        <div class="lab-intro">
+      <div class="lab-intro-item"><strong>这个图在看什么</strong><p>联动显示矩阵 $\boldsymbol{A}$ 的特征值位置、平面相图（轨线走向与箭头）、以及状态分量 $x_1(t), x_2(t)$ 随时间的变化曲线。</p></div>
+      <div class="lab-intro-item"><strong>你可以怎么调</strong><p>切换顶部的常见奇点类型，或直接修改矩阵 $\boldsymbol{A}$ 的四个元素，观察特征值跨越虚轴或重合时的变化。</p></div>
+      <div class="lab-intro-item"><strong>你会看到什么</strong><p>特征值的实部决定解是衰减、守恒还是发散；实部为零或有虚部时决定轨线是否旋转；存在重根且特征向量不足时会出现切向偏斜。</p></div>
+    </div>
+    <div class="lab-body">
+      <div class="lab-grid">
+        <div>
+          <div class="canvas-wrap tall">
+            <canvas id="canvas-phase2d"></canvas>
+            <div class="canvas-caption">
+              <span>点击或拖动任意位置设置初值 $\boldsymbol{x}_0$ · 粗虚线为实特征向量方向</span>
+              <span id="p2-type-badge" style="font-weight:700;color:var(--accent);">稳定结点</span>
+            </div>
+          </div>
+          <div class="lab-grid-equal" style="margin-top:12px;">
+            <div class="canvas-wrap short">
+              <canvas id="canvas-p2-time"></canvas>
+              <div class="canvas-caption"><span>时间序列：$x_1(t)$ 蓝 / $x_2(t)$ 绿</span><span>t ∈ [0, 6]</span></div>
+            </div>
+            <div class="canvas-wrap short">
+              <canvas id="canvas-p2-eig"></canvas>
+              <div class="canvas-caption"><span>特征值复平面（虚轴左右决定稳定性）</span><span id="p2-eig-plane-lbl">λ₁, λ₂</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="lab-controls">
+          <div class="control-group">
+            <div class="control-group-title">实时调整矩阵 $\boldsymbol{A}$</div>
+            <div class="slider-row">
+              <label>a₁₁</label>
+              <input type="range" id="p2-a11" min="-3" max="3" step="0.1" value="-2">
+              <span class="slider-val" id="p2-a11-val">-2.0</span>
+            </div>
+            <div class="slider-row">
+              <label>a₁₂</label>
+              <input type="range" id="p2-a12" min="-3" max="3" step="0.1" value="0.5">
+              <span class="slider-val" id="p2-a12-val">0.5</span>
+            </div>
+            <div class="slider-row">
+              <label>a₂₁</label>
+              <input type="range" id="p2-a21" min="-3" max="3" step="0.1" value="0">
+              <span class="slider-val" id="p2-a21-val">0.0</span>
+            </div>
+            <div class="slider-row">
+              <label>a₂₂</label>
+              <input type="range" id="p2-a22" min="-3" max="3" step="0.1" value="-1">
+              <span class="slider-val" id="p2-a22-val">-1.0</span>
+            </div>
+            <div class="lab-toolbar">
+              <button class="btn btn-primary" id="p2-play">播放动画</button>
+              <button class="btn" id="p2-clear">重置轨线</button>
+              <label class="check-pill"><input type="checkbox" id="p2-show-field" checked> 向量场</label>
+              <label class="check-pill"><input type="checkbox" id="p2-show-eig" checked> 特征方向</label>
+            </div>
+          </div>
+          <div class="control-group">
+            <div class="control-group-title">迹–行列式不变量与特征值</div>
+            <div class="readout-box">
+              <div class="readout-line"><span>tr(A) = a₁₁+a₂₂</span><strong id="p2-tr">-3.00</strong></div>
+              <div class="readout-line"><span>det(A)</span><strong id="p2-det">2.00</strong></div>
+              <div class="readout-line"><span>判别式 Δ = tr²−4det</span><strong id="p2-disc">1.00</strong></div>
+              <div class="readout-line"><span>特征值 λ₁</span><strong id="p2-l1">-2.00</strong></div>
+              <div class="readout-line"><span>特征值 λ₂</span><strong id="p2-l2">-1.00</strong></div>
+            </div>
+          </div>
+          <div class="control-group">
+            <div class="control-group-title">当前时刻基解矩阵 $\exp(\boldsymbol{A}t)$ (t = <span id="p2-t-val">0.00</span>)</div>
+            <div class="readout-box" id="p2-eat-box" style="text-align:center;">
+              [ 1.000 &nbsp;&nbsp; 0.000 ]<br>[ 0.000 &nbsp;&nbsp; 1.000 ]
+            </div>
+          </div>
+          <div class="control-group">
+            <div class="control-group-title">当前初值点 $\boldsymbol{x}_0$</div>
+            <div class="readout-box">
+              <div class="readout-line"><span>x₀ = (x₁, x₂)</span><strong id="p2-x0-txt">(2.20, 1.80)</strong></div>
+              <div class="readout-line"><span>分类结论</span><strong id="p2-class-txt">稳定结点</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE LAB 4B: TRANSIENT GROWTH OF STABLE DEFECTIVE MATRIX -->
+  <div class="lab-cue">在重根亏损情形下对比含 $te^{\lambda t}$ 的真实解与纯指数衰减：注意短期内 $t$ 因子可能先拉大振幅，再由 $e^{\lambda t}$ 压回零。</div>
+<div class="lab-card" id="lab-transient">
+    <div class="lab-header">
+      <div class="lab-title-group">
+        <span class="lab-tag">扩展实验 4B</span>
+        <h4 class="lab-title">重特征值不可对角化时的短期增长</h4>
+      </div>
+      <div class="lab-presets">
+        <button class="btn btn-chip" data-tg="0">正规对角 (α=0)</button>
+        <button class="btn btn-chip" data-tg="2">弱耦合 (α=2)</button>
+        <button class="btn btn-chip active" data-tg="10">强非正规 (α=10)</button>
+      </div>
+    </div>
+        <div class="lab-intro">
+      <div class="lab-intro-item"><strong>这个图在看什么</strong><p>对于两个特征值都为 $\lambda<0$、但右上角有耦合项 $\alpha$ 的矩阵，画出矩阵指数的谱范数 $\|\exp(\boldsymbol{A}t)\|_2$ 随时间的变化。</p></div>
+      <div class="lab-intro-item"><strong>你可以怎么调</strong><p>拖动特征值 $\lambda$（保持为负）和右上角耦合参数 $\alpha$ 的滑块。</p></div>
+      <div class="lab-intro-item"><strong>你会看到什么</strong><p>虽然 $t\to\infty$ 时所有解最终都会趋于零，但当 $\alpha$ 较大时，解在短期内会先明显放大，然后再衰减。</p></div>
+    </div>
+    <div class="lab-body">
+      <div class="lab-grid">
+        <div class="canvas-wrap short">
+          <canvas id="canvas-transient"></canvas>
+          <div class="canvas-caption">
+            <span>谱范数 $\|\exp(\boldsymbol{A}t)\|_2$（蓝）vs 纯指数 $\mathrm{e}^{\lambda t}$（灰虚线）</span>
+            <span id="tg-badge" style="font-weight:700;color:var(--unstable);">瞬态放大 3.72×</span>
+          </div>
+        </div>
+        <div class="lab-controls">
+          <div class="control-group">
+            <div class="slider-row">
+              <label>耦合 α</label>
+              <input type="range" id="tg-alpha" min="0" max="16" step="0.5" value="10">
+              <span class="slider-val" id="tg-alpha-val">10.0</span>
+            </div>
+            <div class="slider-row">
+              <label>特征值 λ</label>
+              <input type="range" id="tg-lam" min="-2.0" max="-0.2" step="0.1" value="-1.0">
+              <span class="slider-val" id="tg-lam-val">-1.0</span>
+            </div>
+          </div>
+          <div class="readout-box">
+            <div class="readout-line"><span>峰值 max ‖exp(At)‖₂</span><strong id="tg-peak">3.716</strong></div>
+            <div class="readout-line"><span>峰值时刻 t*</span><strong id="tg-tstar">0.98</strong></div>
+            <div class="readout-line"><span>终值 (t=6)</span><strong id="tg-end">0.149</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="lab-guide">
+      <div><h5>操作引导</h5><p>把非对角耦合 $\alpha$ 从 $0$ 拉到 $10$，注意所有特征值仍严格满足 $\operatorname{Re}(\lambda)=-1&lt;0$。</p></div>
+      <div><h5>观察目标</h5><p>当 $\alpha=10, \lambda=-1$ 时，范数并不会单调下降，而是在 $t\approx 0.98$ 处先飙升至 <strong>3.716</strong>，到 $t=6$ 才回落至 <strong>0.149</strong>！</p></div>
+      <div><h5>科研连接</h5><p>工程软件 <code>scipy.linalg.expm</code> 采用 Padé 逼近 + scaling-and-squaring 算法，绝不显式计算若尔当分解，因为亏损特征值对矩阵微扰高度敏感。</p></div>
+    </div>
+  </div>
+
+  <div class="ped-block ped-example">
+    <span class="ped-label">思考题</span>
+    <ol>
+      <li><strong>反例构造</strong>：若 $\boldsymbol{A}$ 的特征值 $\lambda=2$ 代数重数 $n_1=4$，$\exp(\boldsymbol{A}t)$ 里最高是否一定出现 $t^3$ 项？请举一个 $4\times 4$ 矩阵反例并说明真正决定最高幂次的是什么。</li>
+      <li><strong>条件定位</strong>：推导截断公式 $\exp(\boldsymbol{A}t)\boldsymbol{v}=\mathrm{e}^{\lambda t}\sum_{k=0}^{n_i-1}\frac{t^k}{k!}(\boldsymbol{A}-\lambda\boldsymbol{E})^k\boldsymbol{v}$ 时，哪一步调用了 $\boldsymbol{A}\boldsymbol{B}=\boldsymbol{B}\boldsymbol{A}$？如果把 $\lambda\boldsymbol{E}$ 换成一般不可交换的对角阵 $\boldsymbol{D}$，等式还成立吗？</li>
+    </ol>
+    <details class="fold">
+      <summary>点击核对参考答案</summary>
+      <div class="fold-body">
+        <p><strong>1. 反例</strong>：取对角矩阵 $\boldsymbol{A}=2\boldsymbol{E}_4$，则 $\lambda=2$ 的代数重数为 $4$，但 $\exp(\boldsymbol{A}t)=\mathrm{e}^{2t}\boldsymbol{E}_4$，连 $t^1$ 项都没有！真正决定最高幂次的是<strong>最大若尔当块的尺寸 $m$</strong>（即幂零指数，满足 $(\boldsymbol{A}-\lambda\boldsymbol{E})^m|_{U_i}=\boldsymbol{O}$ 的最小正整数），最高幂次为 $t^{m-1}$，而非代数重数 $n_1$。</p>
+        <p><strong>2. 条件定位</strong>：在把 $\exp\big(\lambda\boldsymbol{E}t+(\boldsymbol{A}-\lambda\boldsymbol{E})t\big)$ 拆成 $\exp(\lambda\boldsymbol{E}t)\cdot\exp\big((\boldsymbol{A}-\lambda\boldsymbol{E})t\big)$ 这一步调用了可交换律。因为标量矩阵 $\lambda\boldsymbol{E}$ 与一切同阶矩阵可交换，拆分恒成立；若换成一般对角阵 $\boldsymbol{D}$，通常 $\boldsymbol{D}(\boldsymbol{A}-\boldsymbol{D})\neq(\boldsymbol{A}-\boldsymbol{D})\boldsymbol{D}$，拆分等式不再成立。</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="module-footer">
+    <button class="btn complete-toggle" data-module="mod-4">标记模块 4 已完成</button>
+    <button class="btn btn-primary" onclick="jumpTo('mod-5')">下一步：模块 5 拉普拉斯变换法 →</button>
+  </div>
+</section>
+
+<!-- MODULE 5: §5.3 LAPLACE TRANSFORM -->
+<section id="mod-5" class="module-section">
+  <div class="module-header">
+    <div class="module-badges">
+      <span class="badge badge-ref">§5.3 拉普拉斯变换法</span>
+      
+      
+    </div>
+    <h2 class="module-title">5. 拉普拉斯变换法</h2>
+    <p class="module-lead">拉普拉斯变换通过一个积分运算，把微分方程中的“求导”变成代数方程中的“乘以 $s$”，从而直接解出带初始条件的常系数线性方程组（本节只使用实参数积分与分部积分，反变换用查表与部分分式完成）。</p>
+  </div>
+
+  <h3 class="subhead">5.1 拉普拉斯变换的定义、存在性与微分性质</h3>
+
+  <div class="ped-block ped-heuristic">
+    <span class="ped-label">基本思路：为什么定义拉普拉斯变换</span>
+    设待定线性积分变换为 $\mathscr{T}[x](s):=\int_0^{+\infty}K(s,t)x(t)\,\mathrm{d}t$。对导数 $x'(t)$ 做一次分部积分：
+    $$\mathscr{T}[x'](s) = \Big[K(s,t)x(t)\Big]_{t=0}^{t=+\infty} - \int_0^{+\infty}\frac{\partial K}{\partial t}(s,t)\,x(t)\,\mathrm{d}t.$$
+    要让右端积分变回 $s\,\mathscr{T}[x](s)$，只需强加约束 $\frac{\partial K}{\partial t}=-sK,\;K(s,0)=1$，唯一锁定核函数 <strong>$K(s,t)=\mathrm{e}^{-st}$</strong>！边界项在 $t=0$ 处自动吐出初值 $-x(0)$；而要在 $t\to+\infty$ 消去 $\mathrm{e}^{-st}x(t)$，就迫使 $x(t)$ 具有指数阶。
+  </div>
+
+  <div class="ped-block ped-def">
+    <span class="ped-label">定义 5.1（指数阶与拉普拉斯变换）</span>
+    <ol>
+      <li>若存在常数 $M&gt;0,\;c\in\mathbb{R},\;T\ge 0$，使对一切 $t\ge T$ 有 $|f(t)|\le M\mathrm{e}^{ct}$，则称 $f$ 在 $[0,+\infty)$ 上具有<strong>指数阶（Exponential Order）</strong> $c$。</li>
+      <li>当反常积分收敛时，称 $F(s)=\mathscr{L}[f(t)](s):=\int_0^{+\infty}\mathrm{e}^{-st}f(t)\,\mathrm{d}t$ 为 $f$ 的<strong>拉普拉斯变换</strong>。</li>
+    </ol>
+  </div>
+
+  <div class="ped-block ped-thm">
+    <span class="ped-label">定理 5.1（存在性条件）</span>
+    若 $f(t)$ 在 $[0,+\infty)$ 上分段连续且具有指数阶 $c$，则 $\mathscr{L}[f](s)$ 对一切 $s&gt;c$ <strong>绝对收敛</strong>，且 $\lim_{s\to+\infty}F(s)=0$。
+    <details class="fold" style="margin-top:8px;">
+      <summary>【证明】与看看边界情况：为什么这些条件只是充分的？</summary>
+      <div class="fold-body">
+        <div class="proof-step"><strong>证明</strong>：拆为 $\int_0^T+\int_T^{+\infty}$。前段有界 $|f|\le M_0$，积分受 $M_0\frac{1-\mathrm{e}^{-sT}}{s}$ 控制；后段当 $s&gt;c$ 时受 $\int_T^{+\infty}M\mathrm{e}^{-(s-c)t}\,\mathrm{d}t = \frac{M\mathrm{e}^{-(s-c)T}}{s-c}&lt;+\infty$ 控制。由比较判别法得绝对收敛，且 $s\to+\infty$ 时两项上界均趋于 $0$。</div>
+        <div class="proof-step"><strong>去掉分段连续的反例</strong>：$f(t)=t^{-1/2}$ 在 $t=0^+$ 无界间断，但瑕积分收敛，$\mathscr{L}[t^{-1/2}](s)=\sqrt{\pi/s}$（如 $s=4$ 时实测为 $\sqrt{\pi}/2\approx 0.8862$）。</div>
+        <div class="proof-step"><strong>违反指数阶</strong>：$f(t)=\mathrm{e}^{t^2}$ 对任意实数 $s$ 都有 $\mathrm{e}^{t^2-st}\to+\infty$，变换在全实轴发散。</div>
+        <div class="qed">∎</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="ped-block ped-barrier">
+    <span class="ped-label">定理 5.2（微分性质）</span>
+    若 $x(t)$ 在 $[0,+\infty)$ 上<strong>连续</strong>、$x'(t)$ 分段连续且 $x$ 具有指数阶 $c$，则对 $s&gt;c$ 有 $\mathscr{L}[x'(t)](s) = sX(s) - x(0)$。<br>
+    <strong>陷阱</strong>：若 $x(t)$ 在 $t_0&gt;0$ 处有第一类跳跃间断点，分部积分必须拆成 $[0,t_0]$ 与 $[t_0,+\infty)$ 两段，合并边界项后会额外冒出跳变修正项：
+    $$\mathscr{L}[x'(t)](s) = sX(s) - x(0) - \mathrm{e}^{-st_0}\big[x(t_0^+) - x(t_0^-)\big].$$
+    （反变换唯一性由 Lerch 定理保证，可放心查表反演。）
+  </div>
+
+  <div class="math-table-wrap">
+    <table class="math-table">
+      <thead>
+        <tr><th>原函数 $f(t)\;(t\ge 0)$</th><th>象函数 $F(s)=\mathscr{L}[f](s)$</th><th>收敛域（实 $s$）</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>$t^k\mathrm{e}^{\lambda t}\;(k=0,1,2,\dots)$</td><td>$\dfrac{k!}{(s-\lambda)^{k+1}}$</td><td>$s &gt; \lambda$</td></tr>
+        <tr><td>$\mathrm{e}^{\alpha t}\cos\beta t$</td><td>$\dfrac{s-\alpha}{(s-\alpha)^2+\beta^2}$</td><td>$s &gt; \alpha$</td></tr>
+        <tr><td>$\mathrm{e}^{\alpha t}\sin\beta t$</td><td>$\dfrac{\beta}{(s-\alpha)^2+\beta^2}$</td><td>$s &gt; \alpha$</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="subhead">5.2 用拉普拉斯变换解常系数线性方程组</h3>
+  <p style="font-size:0.94rem;">对 $\boldsymbol{x}'=\boldsymbol{A}\boldsymbol{x}+\boldsymbol{f}(t)$ 两边逐分量取拉普拉斯变换（记 $\boldsymbol{X}(s)=\mathcal{L}[\boldsymbol{x}](s)$），微分性质把左边变成 $s\boldsymbol{X}(s)-\boldsymbol{x}(0)$，整理后得到线性代数方程 $(s\boldsymbol{E}-\boldsymbol{A})\boldsymbol{X}(s)=\boldsymbol{x}(0)+\boldsymbol{F}(s)$。左乘逆矩阵 $(s\boldsymbol{E}-\boldsymbol{A})^{-1}$（教材中常称为<strong>预解矩阵</strong>）即可解出 $\boldsymbol{X}(s)$，再做反变换回到 $\boldsymbol{x}(t)$。</p>
+  <p>对 $\boldsymbol{x}'=\boldsymbol{A}\boldsymbol{x}+\boldsymbol{f}(t),\;\boldsymbol{x}(0)=\boldsymbol{\eta}$ 逐分量取拉普拉斯变换，得 $(s\boldsymbol{E}-\boldsymbol{A})\boldsymbol{X}(s)=\boldsymbol{\eta}+\boldsymbol{F}(s)$。当 $s$ 不是 $\boldsymbol{A}$ 的特征值时，左乘<strong>预解矩阵（Resolvent Matrix）</strong> $(s\boldsymbol{E}-\boldsymbol{A})^{-1}$ 即得：</p>
+  <div class="eq-box">$$\boldsymbol{X}(s) = \underbrace{(s\boldsymbol{E}-\boldsymbol{A})^{-1}\boldsymbol{\eta}}_{\text{齐次初值响应}} + \underbrace{(s\boldsymbol{E}-\boldsymbol{A})^{-1}\boldsymbol{F}(s)}_{\text{零初值强迫响应}}.$$</div>
+
+  <div class="ped-block ped-thm">
+    <span class="ped-label">定理 5.3（用拉普拉斯变换计算 $\exp(\boldsymbol{A}t)$）</span>
+    对任意 $\boldsymbol{A}\in\mathbb{R}^{n\times n}$，当 $s&gt;\|\boldsymbol{A}\|_F$ 时，$\mathscr{L}\{\exp(\boldsymbol{A}t)\}(s)$ 逐元素绝对收敛，$s\boldsymbol{E}-\boldsymbol{A}$ 必可逆，且
+    <div class="eq-box">$$\mathscr{L}\big\{\exp(\boldsymbol{A}t)\big\}(s) = (s\boldsymbol{E}-\boldsymbol{A})^{-1}, \qquad \exp(\boldsymbol{A}t) = \mathscr{L}^{-1}\!\left[(s\boldsymbol{E}-\boldsymbol{A})^{-1}\right].$$</div>
+    <details class="fold" style="margin-top:8px;">
+      <summary>证明（仅用 Frobenius 范数与微积分基本定理）</summary>
+      <div class="fold-body">
+        <div class="proof-step"><strong>1. 指数阶上界</strong>：因 $\|\boldsymbol{E}\|_F=\sqrt{n}$ 及 $\|\boldsymbol{A}^k\|_F\le\|\boldsymbol{A}\|_F^k$，有 $\|\exp(\boldsymbol{A}t)\|_F \le (\sqrt{n}-1)+\mathrm{e}^{\|\boldsymbol{A}\|_F t}\le\sqrt{n}\,\mathrm{e}^{\|\boldsymbol{A}\|_F t}$。由可交换性得 $\mathrm{e}^{-st}\exp(\boldsymbol{A}t)=\exp((\boldsymbol{A}-s\boldsymbol{E})t)$，故 $s&gt;\|\boldsymbol{A}\|_F$ 时逐元素绝对收敛，且 $R\to+\infty$ 时边界矩阵趋于 $\boldsymbol{O}$。</div>
+        <div class="proof-step"><strong>2. 微积分基本定理收口</strong>：利用 $\frac{\mathrm{d}}{\mathrm{d}t}[-\exp((\boldsymbol{A}-s\boldsymbol{E})t)]=(s\boldsymbol{E}-\boldsymbol{A})\exp((\boldsymbol{A}-s\boldsymbol{E})t)$，在 $[0,R]$ 上积分并令 $R\to+\infty$：
+        $$(s\boldsymbol{E}-\boldsymbol{A})\int_0^{+\infty}\mathrm{e}^{-st}\exp(\boldsymbol{A}t)\,\mathrm{d}t = \lim_{R\to+\infty}\big[\boldsymbol{E}-\exp((\boldsymbol{A}-s\boldsymbol{E})R)\big] = \boldsymbol{E}.$$
+        同理右乘亦得 $\boldsymbol{E}$。$\blacksquare$</div>
+      </div>
+    </details>
+    <p style="margin-top:8px;margin-bottom:0;font-size:0.9rem;"><strong>边界锐化</strong>：$s&gt;\|\boldsymbol{A}\|_F$ 只是便于初等证明的<strong>充分条件</strong>。真正的收敛边界是<strong>谱横坐标</strong> $\alpha(\boldsymbol{A}):=\max_i\operatorname{Re}(\lambda_i)$（即一切 $s&gt;\alpha(\boldsymbol{A})$ 均收敛）。由卷积定理，$(s\boldsymbol{E}-\boldsymbol{A})^{-1}\boldsymbol{F}(s)$ 恰好对应 §5.1 的杜哈梅尔积分 $\int_0^t\mathrm{e}^{\boldsymbol{A}(t-\tau)}\boldsymbol{f}(\tau)\,\mathrm{d}\tau$。</p>
+  </div>
+
+  <div class="ped-block ped-example">
+    <span class="ped-label">两个核心算例（对齐教材 p.143）</span>
+    <ul>
+      <li><strong>例 1（教材 §5.3 例 5：共轭复根 + $\mathrm{e}^{-t}$ 强迫）</strong>：$\begin{cases}x_1'=3x_1+5x_2+\mathrm{e}^{-t}\\ x_2'=-5x_1+3x_2\end{cases},\;x_1(0)=0,\;x_2(0)=1$。<br>
+      代数化后克拉默法则解得 $X_1(s)=\frac{6s+2}{(s+1)((s-3)^2+25)},\;X_2(s)=\frac{(s-3)(s+1)-5}{(s+1)((s-3)^2+25)}$。用遮盖留数法与系数对比做部分分式分解并查表反演：
+      $$x_1(t)=\frac{1}{41}\mathrm{e}^{3t}(4\cos 5t+46\sin 5t-4\mathrm{e}^{-4t}),\qquad x_2(t)=\frac{1}{41}\mathrm{e}^{3t}(46\cos 5t-4\sin 5t-5\mathrm{e}^{-4t}).$$
+      （用 <code>solve_ivp</code> 数值核验，最大相对误差为 <code>4.90e-09</code>，绝对误差：<code>5.55e-08</code>。）</li>
+      <li><strong>例 2（教材 §5.3 例 6：亏损重根直接吐出 $\exp(\boldsymbol{A}t)$）</strong>：$\boldsymbol{A}=\begin{bmatrix}2&amp;1\\-1&amp;4\end{bmatrix}$，直接用伴随矩阵求逆：
+      $$(s\boldsymbol{E}-\boldsymbol{A})^{-1}=\frac{1}{(s-3)^2}\begin{bmatrix}s-4&amp;1\\-1&amp;s-2\end{bmatrix}=\begin{bmatrix}\frac{1}{s-3}-\frac{1}{(s-3)^2}&amp;\frac{1}{(s-3)^2}\\-\frac{1}{(s-3)^2}&amp;\frac{1}{s-3}+\frac{1}{(s-3)^2}\end{bmatrix}.$$
+      逐项反变换直接还原式 (5.42)：$\exp(\boldsymbol{A}t)=\mathrm{e}^{3t}\begin{bmatrix}1-t&amp;t\\-t&amp;1+t\end{bmatrix}$；取第 2 列即得 $\boldsymbol{\varphi}(0)=(0,1)^\top$ 的特解 $\varphi_1(t)=t\mathrm{e}^{3t},\;\varphi_2(t)=(1+t)\mathrm{e}^{3t}$！</li>
+    </ul>
+  </div>
+
+  <!-- INTERACTIVE LAB 5: LAPLACE S-PLANE & TIME RESPONSE -->
+  <div class="lab-cue">调节参数 $s$ 与指数阶函数的增长率，观察被积函数 $e^{-st}x(t)$ 的尾部是否迅速衰减到零，这正是收敛横坐标的几何意义。</div>
+<div class="lab-card" id="lab-laplace">
+    <div class="lab-header">
+      <div class="lab-title-group">
+        <span class="lab-tag">实验 5</span>
+        <h4 class="lab-title">拉普拉斯变换的极点与解的形态</h4>
+      </div>
+      <div class="lab-presets">
+        <button class="btn btn-chip active" data-lp="exp">指数 $\mathrm{e}^{at}$</button>
+        <button class="btn btn-chip" data-lp="damped">阻尼正弦 $\mathrm{e}^{at}\sin(\omega t)$</button>
+        <button class="btn btn-chip" data-lp="step">一阶阶跃响应</button>
+        <button class="btn btn-chip" data-lp="te">重极点 $t \mathrm{e}^{at}$</button>
+      </div>
+    </div>
+        <div class="lab-intro">
+      <div class="lab-intro-item"><strong>这个图在看什么</strong><p>左侧是复平面（$s$ 平面）上分母的根（极点），右侧是对应的时域函数曲线。</p></div>
+      <div class="lab-intro-item"><strong>你可以怎么调</strong><p>点击预设或拖动极点的实部与虚部，观察右图曲线的实时变化。</p></div>
+      <div class="lab-intro-item"><strong>你会看到什么</strong><p>极点的实部决定曲线是衰减（左半平面）、等幅（虚轴上）还是发散（右半平面）；虚部决定是否振荡以及振荡频率。</p></div>
+    </div>
+    <div class="lab-body">
+      <div class="lab-grid-equal">
+        <div class="canvas-wrap short">
+          <canvas id="canvas-lp-time"></canvas>
+          <div class="canvas-caption"><span>时域原象 $f(t)$</span><span>t ∈ [0, 8]</span></div>
+        </div>
+        <div class="canvas-wrap short">
+          <canvas id="canvas-lp-s"></canvas>
+          <div class="canvas-caption"><span>复频域 $s$ 平面（× 为极点，阴影为收敛域 ROC）</span><span id="lp-roc-lbl">Re(s) &gt; -0.5</span></div>
+        </div>
+      </div>
+      <div class="lab-grid-equal" style="margin-top:12px;">
+        <div class="control-group">
+          <div class="slider-row">
+            <label>实部 a</label>
+            <input type="range" id="lp-a" min="-2.0" max="0.8" step="0.05" value="-0.5">
+            <span class="slider-val" id="lp-a-val">-0.50</span>
+          </div>
+          <div class="slider-row">
+            <label>角频率 ω</label>
+            <input type="range" id="lp-w" min="0.5" max="6.0" step="0.1" value="2.5">
+            <span class="slider-val" id="lp-w-val">2.5</span>
+          </div>
+        </div>
+        <div class="readout-box" id="lp-formula-box">
+          <div class="readout-line"><span>原象 f(t)</span><strong id="lp-f-txt">e^(-0.50t)</strong></div>
+          <div class="readout-line"><span>象函数 F(s)</span><strong id="lp-F-txt">1 / (s + 0.50)</strong></div>
+          <div class="readout-line"><span>极点位置与稳定性</span><strong id="lp-stab-txt">左半平面（衰减）</strong></div>
+        </div>
+      </div>
+    </div>
+    <div class="lab-guide">
+      <div><h5>操作引导</h5><p>在“阻尼正弦”模式下，把极点实部 $a$ 从 $-0.8$ 缓慢拖到 $0$ 再到 $+0.4$，观察左右两张图的同步剧变。</p></div>
+      <div><h5>观察目标</h5><p>极点每向右移动一步，时域波形衰减越慢；穿过虚轴 $\operatorname{Re}(s)=0$ 的瞬间，系统从阻尼振荡变成等幅振荡再变为指数爆炸。</p></div>
+      <div><h5>数学解释</h5><p>象函数 $F(s) = (s\boldsymbol{E}-\boldsymbol{A})^{-1}\boldsymbol{x}_0$ 的极点恰好就是矩阵 $\boldsymbol{A}$ 的特征值！</p></div>
+    </div>
+  </div>
+
+  <details class="quick-check">
+  <summary>先自检：只求齐次常系数系统的基解矩阵，与解带分段强迫项的初值问题，分别用哪种方法更顺手？</summary>
+  <p>前者通常用特征值法或幂零拆分更直接；后者因为拉普拉斯变换把初值和驱动项统一搬进代数方程 $(s\boldsymbol{E}-\boldsymbol{A})\boldsymbol{X}=\boldsymbol{\eta}+\boldsymbol{F}$，处理起来往往更省力。</p>
+</details>
+<h3 class="subhead">5.3 特征值法与拉普拉斯变换法如何选择</h3>
+  <div class="math-table-wrap">
+    <table class="math-table">
+      <thead>
+        <tr><th>场景特征</th><th>推荐 §5.2（特征值 + 常数变易）</th><th>推荐 §5.3（拉普拉斯变换）</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>求<strong>通解</strong>（未给初值）</td><td>✅ 更简洁，少留符号参数</td><td>需保留符号 $\eta_1,\dots,\eta_n$</td></tr>
+        <tr><td>低维（$2\times 2, 3\times 3$）<strong>带初值</strong> + 复/重根 + 非齐次</td><td>计算链长，易漏积分符号</td><td>✅ <strong>一气呵成</strong>，初值与特解自动合流</td></tr>
+        <tr><td>分段/阶跃外力（如 $H(t-t_0)$）</td><td>需分段拼接连续初值</td><td>✅ 直接平移因子 $\mathrm{e}^{-st_0}$ 处理</td></tr>
+        <tr><td><strong>高维</strong>（$n\ge 4$）或<strong>数值仿真</strong></td><td>✅ 配合 <code>expm</code> / RK4 求解</td><td>符号求逆与部分分式爆炸</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="ped-block ped-heuristic">
+    <span class="ped-label">延伸视角：传递函数与数值计算里的小坑</span>
+    <strong>传递函数</strong>：LTI 系统 $\boldsymbol{x}'=\boldsymbol{A}\boldsymbol{x}+\boldsymbol{B}\boldsymbol{u},\;\boldsymbol{y}=\boldsymbol{C}\boldsymbol{x}$（$\boldsymbol{x}(0)=\boldsymbol{0}$）的输入–输出传递函数 $\boldsymbol{G}(s)=\boldsymbol{C}(s\boldsymbol{E}-\boldsymbol{A})^{-1}\boldsymbol{B}$ 正是预解矩阵的投影。<br>
+    <strong>数值陷阱</strong>：积分 $\int_0^\infty\mathrm{e}^{-st}\exp(\boldsymbol{A}t)\,\mathrm{d}t$ 时若分开计算会导致 <code>0 * inf = NaN</code>；必须合并为 <code>expm((A - s*E)*t)</code>。实测对例 6 的 $\boldsymbol{A}_6$（$\|\boldsymbol{A}_6\|_F\approx 4.69$，谱横坐标 $3$），在 $s=4,5,10$ 处最大误差分别为 <code>4.44e-16</code>、<code>1.11e-16</code>、<code>3.47e-18</code>；而在临界线 $s=3.0,\;t=50$ 时范数线性发散至 <code>100.01</code>。
+  </div>
+
+  <div class="ped-block ped-example">
+    <span class="ped-label">思考题</span>
+    <ol>
+      <li><strong>条件审计</strong>：若分段连续函数 $x(t)$ 在 $t=1$ 处发生阶跃跳变（$x(1^-)=0,\;x(1^+)=2$），其余地方光滑且具指数阶。直接套用 $\mathscr{L}[x'(t)](s)=sX(s)-x(0)$ 会漏掉哪一项？</li>
+      <li><strong>收敛边界辨析</strong>：某 $2\times 2$ 矩阵 $\boldsymbol{A}$ 的 $\|\boldsymbol{A}\|_F=10$，但两个特征值均为 $\lambda=-2$。那么 $\mathscr{L}\{\exp(\boldsymbol{A}t)\}(s)=(s\boldsymbol{E}-\boldsymbol{A})^{-1}$ 在 $s=0$ 处是否成立？这说明 $s&gt;\|\boldsymbol{A}\|_F$ 是什么逻辑条件？</li>
+    </ol>
+    <details class="fold">
+      <summary>点击核对参考答案</summary>
+      <div class="fold-body">
+        <p><strong>1. 漏掉的项</strong>：漏掉了跳变修正项 <strong>$-\mathrm{e}^{-s}[x(1^+)-x(1^-)] = -2\mathrm{e}^{-s}$</strong>。</p>
+        <p><strong>2. 收敛边界</strong>：<strong>成立</strong>！因为真正的收敛边界是谱横坐标 $\alpha(\boldsymbol{A})=-2$，而 $s=0 &gt; -2$。这说明 $s&gt;\|\boldsymbol{A}\|_F$ 只是便于初等证明的<strong>充分不必要条件</strong>。</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="module-footer">
+    <button class="btn complete-toggle" data-module="mod-5">标记模块 5 已完成</button>
+    <button class="btn btn-primary" onclick="jumpTo('mod-6')">进入第六章：模块 6 李雅普诺夫稳定性 →</button>
+  </div>
+</section>

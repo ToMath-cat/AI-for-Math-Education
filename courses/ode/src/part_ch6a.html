@@ -1,0 +1,337 @@
+<!-- MODULE 6: §6.1.1 & §6.1.2 STABILITY & LINEARIZATION -->
+<section id="mod-6" class="module-section">
+  <div class="module-header">
+    <div class="module-badges">
+      <span class="badge badge-ref">§6.1.1–§6.1.2 稳定性与线性近似</span>
+      
+    </div>
+    <h2 class="module-title">6. 解的稳定性与线性近似</h2>
+    <p class="module-lead">第六章不再执着于求出解析公式，而是转向更实际的问题：大多数非线性系统根本解不出闭式解，那么当初始状态被轻微扰动后，轨线会始终留在平衡点附近、最终回到平衡点，还是就此远离？</p>
+  </div>
+
+  <p>先做一次简单的平移：如果我们要考察某个已知解 $\boldsymbol{\varphi}(t)$ 的稳定性，就令误差向量 $\boldsymbol{u}(t)=\boldsymbol{x}(t)-\boldsymbol{\varphi}(t)$，于是 $\dot{\boldsymbol{u}}=\boldsymbol{f}(t,\boldsymbol{\varphi}(t)+\boldsymbol{u})-\boldsymbol{f}(t,\boldsymbol{\varphi}(t))=:\boldsymbol{g}(t,\boldsymbol{u})$ 满足 $\boldsymbol{g}(t,\boldsymbol{0})\equiv\boldsymbol{0}$。这样一来，<strong>任意解的稳定性，都可以无损地化归为零解（平衡点 $\boldsymbol{0}$）的稳定性</strong>。对于不显含时间的自治系统 $\dot{\boldsymbol{x}}=\boldsymbol{f}(\boldsymbol{x})$，还可利用时间平移不变性把初始时刻固定为 $t_0=0$。</p>
+
+  <h3 class="subhead">6.1 稳定、吸引与渐近稳定</h3>
+
+  <div class="ped-block ped-problem">
+    <span class="ped-label">先看三个最简单的一维方程</span>
+    对初值 $x(0)=x_0$（很小且非零），比较下面三种行为：
+    <ul>
+      <li>$x'=-x\implies x(t)=x_0\mathrm{e}^{-t}$：始终靠近 $0$，且当 $t\to+\infty$ 时回到 $0$（<strong>渐近稳定</strong>）。</li>
+      <li>$x'=0\implies x(t)=x_0$：不会跑远，但也不会回到 $0$（<strong>稳定但不吸引</strong>）。</li>
+      <li>$x'=x\implies x(t)=x_0\mathrm{e}^{t}$：无论 $x_0$ 多小，最终都会远离 $0$（<strong>不稳定</strong>）。</li>
+    </ul>
+    下面用 $\varepsilon$–$\delta$ 语言把这三种直觉精确地写下来。
+  </div>
+
+  <div class="ped-block ped-def">
+    <span class="ped-label">定义 6.1（李雅普诺夫稳定、吸引与渐近稳定）</span>
+    设系统在包含原点的区域内满足存在唯一性条件，从 $\boldsymbol{x}(t_0)=\boldsymbol{x}_0$ 出发的解记为 $\boldsymbol{x}(t;t_0,\boldsymbol{x}_0)$（均使用欧氏范数 $\|\cdot\|$）：
+    <ol>
+      <li><strong>李雅普诺夫稳定（Lyapunov Stable）</strong>：对任意 $\varepsilon&gt;0$，存在 $\delta=\delta(\varepsilon,t_0)&gt;0$，使得只要 $\|\boldsymbol{x}_0\|&lt;\delta$，解就对所有 $t\ge t_0$ 存在且恒满足 $\|\boldsymbol{x}(t;t_0,\boldsymbol{x}_0)\|&lt;\varepsilon$。（自治系统中 $\delta$ 自动与 $t_0$ 无关。）</li>
+      <li><strong>吸引（Attractive）</strong>：存在 $\delta_1&gt;0$，使得只要 $\|\boldsymbol{x}_0\|&lt;\delta_1$，就有 $\lim_{t\to+\infty}\|\boldsymbol{x}(t;t_0,\boldsymbol{x}_0)\|=0$。</li>
+      <li><strong>渐近稳定（Asymptotically Stable）</strong>：零解<strong>既稳定，又吸引</strong>；如果对全空间任意初值 $\boldsymbol{x}_0\in\mathbb{R}^n$ 都有 $\boldsymbol{x}(t)\to\boldsymbol{0}$，则称为<strong>全局渐近稳定（GAS）</strong>。</li>
+      <li><strong>不稳定（Unstable）</strong>：即“稳定”的否定——存在某个 $\varepsilon_0&gt;0$，无论 $\delta&gt;0$ 多小，都能找到满足 $\|\boldsymbol{x}_0\|&lt;\delta$ 的初值与时刻 $t_1&gt;t_0$，使 $\|\boldsymbol{x}(t_1;t_0,\boldsymbol{x}_0)\|\ge\varepsilon_0$。</li>
+    </ol>
+  </div>
+
+  <p>把 $\varepsilon$ 想成允许轨线晃动的“安全罩半径”，$\delta$ 是初始误差的控制容差：<strong>稳定</strong>说的是永远不出圈，<strong>吸引</strong>说的是最终回原点，<strong>渐近稳定</strong>要求两件事同时做到。下面两个反例说明，在二维及以上自治系统里，稳定和吸引彼此并不蕴含。</p>
+
+  <div class="ped-block ped-barrier">
+    <span class="ped-label">例：稳定但并不吸引（反例说明“稳定 ≠ 渐近稳定”）</span>
+    <ul>
+      <li><strong>稳定但并不吸引</strong>：无阻尼谐振子 $\dot{x}_1=x_2,\;\dot{x}_2=-x_1$ 的轨线是同心圆 $x_1^2+x_2^2=r_0^2$。取 $\delta=\varepsilon$ 就能保证永远不出圆，但半径始终不为零，永远回不到原点。</li>
+      <li><strong>吸引但并不稳定</strong>：在去心平面 $\mathbb{R}^2\setminus\{(0,0)\}$ 上考虑极坐标自治系统
+      $$\dot{r} = r(1-r), \qquad \dot{\theta} = \sin^2\!\left(\frac{\theta}{2}\right)$$
+      （化为直角坐标后 $\dot{\theta}=\frac{r-x}{2r}$，在平衡点 $(1,0)$ 附近光滑）。一方面，对任意 $r_0&gt;0$ 有 $r(t)\to 1$；对任意 $\theta_0\in(0,2\pi)$，积分 $\frac{\mathrm{d}}{\mathrm{d}\theta}(-2\cot\frac{\theta}{2})=\frac{1}{\sin^2(\theta/2)}$ 得 $\cot\frac{\theta(t)}{2}=\cot\frac{\theta_0}{2}-\frac{t}{2}\to-\infty$，因此 $\theta(t)\to 2\pi^-$，<strong>每条轨线最终都会回到 $(1,0)$</strong>。另一方面，只要在 $(1,0)$ 附近取初值 $(1,\theta_0)$（$\theta_0&gt;0$ 极小），因为 $\dot{\theta}&gt;0$，$\theta$ 只能单调增加，必须绕着单位圆经过对径点 $(-1,0)$（距离高达 $2$！）才能回来，所以取 $\varepsilon_0=1$ 就击破了稳定性定义！</li>
+    </ul>
+  </div>
+
+  <figure class="mini-figure" role="img" aria-label="三种轨线距离变化：趋向零、保持不变、离开邻域">
+  <svg viewBox="0 0 540 215">
+    <path d="M36 180H510 M46 18V190" class="axis"/>
+    <path d="M46 112H510" class="dash"/>
+    <path d="M46 112 C110 148 180 174 510 179" class="curve"/>
+    <path d="M46 112H510" class="curve mid"/>
+    <path d="M46 112 Q240 108 478 26" class="curve alt"/>
+    <g class="svg-label">
+      <text x="14" y="25">‖x(t)‖</text>
+      <text x="504" y="198">t</text>
+      <text x="330" y="168">渐近稳定：不跑远且趋向 0</text>
+      <text x="292" y="102">仅稳定：留在 ε 内但不趋向 0</text>
+      <text x="352" y="45">不稳定：离开允许范围 ε</text>
+      <text x="54" y="106">δ</text>
+    </g>
+  </svg>
+  <figcaption>稳定与否拆成两个独立问题：给定允许范围 $\varepsilon$，能否选初始扰动 $\delta$ 让轨线始终不越界（稳定）？进一步，当 $t\to+\infty$ 时距离是否趋于 $0$（吸引）？</figcaption>
+</figure>
+<h3 class="subhead">6.2 线性近似与雅可比矩阵</h3>
+  <p style="font-size:0.94rem;">对于一般的非线性方程组 $\dot{\boldsymbol{x}}=\boldsymbol{f}(\boldsymbol{x})$（设 $\boldsymbol{f}(\boldsymbol{0})=\boldsymbol{0}$），我们暂时算不出解析解。一个自然的想法是用多元微积分的一阶泰勒展开在原点附近近似 $\boldsymbol{f}(\boldsymbol{x})$：记雅可比矩阵 $\boldsymbol{A}=D\boldsymbol{f}(\boldsymbol{0})=\left(\frac{\partial f_i}{\partial x_j}(\boldsymbol{0})\right)$，则系统写成线性主部 $\boldsymbol{A}\boldsymbol{x}$ 加上高阶余项 $\boldsymbol{R}(\boldsymbol{x})$。下面的定理说明：什么时候可以放心忽略 $\boldsymbol{R}(\boldsymbol{x})$，什么时候不能。</p>
+
+  <p>在原点附近把自治系统展开为 $\dot{\boldsymbol{x}}=\boldsymbol{A}\boldsymbol{x}+\boldsymbol{R}(\boldsymbol{x})$，其中 $\boldsymbol{A}=D\boldsymbol{f}(\boldsymbol{0})$ 是雅可比矩阵，余项满足 $\lim_{\|\boldsymbol{x}\|\to 0}\frac{\|\boldsymbol{R}(\boldsymbol{x})\|\,}{\|\boldsymbol{x}\|}=0$。线性近似定理告诉我们，高阶项究竟能不能改变原点的稳定性：</p>
+
+  <div class="ped-block ped-thm">
+    <span class="ped-label">定理 6.6（线性近似判别法）</span>
+    设矩阵 $\boldsymbol{A}$ 的特征值为 $\lambda_1,\dots,\lambda_n$：
+    <ol>
+      <li><strong>全在左半平面</strong>：若所有 $\operatorname{Re}\lambda_i&lt;0$，则非线性系统的零解<strong>局部渐近稳定</strong>，高阶项无法改变这一结论。</li>
+      <li><strong>至少一个在右半平面</strong>：若存在某个 $\lambda_k$ 满足 $\operatorname{Re}\lambda_k&gt;0$，则零解<strong>不稳定</strong>。</li>
+      <li><strong>临界（非双曲）情形</strong>：若所有 $\operatorname{Re}\lambda_i\le 0$ 且至少有一个 $\operatorname{Re}\lambda_j=0$，则<strong>仅凭线性近似无法判定</strong>，最终结果由高阶非线性项决定。</li>
+    </ol>
+  </div>
+
+  <details class="fold">
+    <summary>为什么所有特征值实部为负时，非线性项翻不了盘？（完整证明）</summary>
+    <div class="fold-body">
+      <div class="proof-step">由下一节（模块 7）的李雅普诺夫方程结论，当所有 $\operatorname{Re}\lambda_i(\boldsymbol{A})&lt;0$ 时，存在对称正定矩阵 $\boldsymbol{P}$ 满足 $\boldsymbol{A}^\top\boldsymbol{P}+\boldsymbol{P}\boldsymbol{A}=-\boldsymbol{E}$。我们直接借用二次型 $V(\boldsymbol{x})=\boldsymbol{x}^\top\boldsymbol{P}\boldsymbol{x}$ 作为非线性系统的能量函数。</div>
+      <div class="proof-step">沿非线性系统求导：$\dot{V}(\boldsymbol{x})=\boldsymbol{x}^\top(\boldsymbol{A}^\top\boldsymbol{P}+\boldsymbol{P}\boldsymbol{A})\boldsymbol{x}+2\boldsymbol{x}^\top\boldsymbol{P}\boldsymbol{R}(\boldsymbol{x})=-\|\boldsymbol{x}\|^2+2\boldsymbol{x}^\top\boldsymbol{P}\boldsymbol{R}(\boldsymbol{x})$。</div>
+      <div class="proof-step">利用 Cauchy–Schwarz 不等式得 $2|\boldsymbol{x}^\top\boldsymbol{P}\boldsymbol{R}(\boldsymbol{x})|\le 2\|\boldsymbol{x}\|\,\|\boldsymbol{P}\|_2\,\|\boldsymbol{R}(\boldsymbol{x})\|$。因 $\frac{\|\boldsymbol{R}(\boldsymbol{x})\|\,}{\|\boldsymbol{x}\|}\to 0$，存在足够小的 $\nho&gt;0$，当 $0&lt;\|\boldsymbol{x}\|&lt;\nho$ 时有 $\frac{\|\boldsymbol{R}(\boldsymbol{x})\|\,}{\|\boldsymbol{x}\|}&lt;\frac{1}{4\|\boldsymbol{P}\|_2}$，于是 $\dot{V}(\boldsymbol{x})\le -\frac{1}{2}\|\boldsymbol{x}\|^2&lt;0$。由李雅普诺夫渐近稳定定理即证！</div>
+      <div class="qed">∎</div>
+    </div>
+  </details>
+
+  <p>在下面这个实验里，把模式切到“临界反例”，拖动参数 $\mu$ 从负变正，你会亲眼看到线性化特征值始终是 $\pm\mathrm{i}$，但非线性项 $\mu r^3$ 却把同一幅图分别变成了稳定焦点、中心和不稳定焦点。</p>
+
+  <!-- INTERACTIVE LAB 6: EPSILON-DELTA & CRITICAL COUNTEREXAMPLE -->
+  <details class="quick-check">
+  <summary>先自检：若雅可比矩阵的特征值为 $-2$ 与 $0$，能否仅凭线性近似断定原非线性系统的零解稳定？</summary>
+  <p>不能。没有正实部但存在零实部特征值时，属于临界情形，线性项无法压倒高阶项，必须改用高阶分析或李雅普诺夫第二方法。</p>
+</details>
+<div class="lab-cue">先在临界情形 $\operatorname{Re}\lambda=0$ 附近切换非线性高阶项符号，对比线性近似预测与真实非线性轨线的分歧。</div>
+<div class="lab-card" id="lab-stability">
+    <div class="lab-header">
+      <div class="lab-title-group">
+        <span class="lab-tag">交互实验 6</span>
+        <h4 class="lab-title">平衡点的稳定性与线性近似失效的例子</h4>
+      </div>
+      <div class="lab-presets">
+        <button class="btn btn-chip active" data-st="asym">渐近稳定 (μ = -1)</button>
+        <button class="btn btn-chip" data-st="center">临界中心 (μ = 0)</button>
+        <button class="btn btn-chip" data-st="unsta">不稳定 (μ = +1)</button>
+      </div>
+    </div>
+        <div class="lab-intro">
+      <div class="lab-intro-item"><strong>这个图在看什么</strong><p>画出平衡点原点 $(0,0)$ 附近的给定范围（$\varepsilon$ 圆）与初始范围（$\delta$ 圆），以及从圆内出发的若干条轨线。</p></div>
+      <div class="lab-intro-item"><strong>你可以怎么调</strong><p>在“渐近稳定 / 稳定不渐近 / 线性近似失效”等预设间切换，观察轨线是否留在 $\varepsilon$ 圆内以及是否收敛回原点。</p></div>
+      <div class="lab-intro-item"><strong>你会看到什么</strong><p>当线性化矩阵特征值实部为 0（临界情形）时，不能用线性近似判断原非线性系统的稳定性，高阶小项会改变最终结论。</p></div>
+    </div>
+    <div class="lab-body">
+      <div class="lab-grid">
+        <div class="canvas-wrap">
+          <canvas id="canvas-stability"></canvas>
+          <div class="canvas-caption">
+            <span>虚线外圆：允许误差界 $\varepsilon$；实线内圆：初值扰动界 $\delta$</span>
+            <span id="st-verdict" style="font-weight:700;color:var(--stable);">全部留在 ε 圆内</span>
+          </div>
+        </div>
+        <div class="lab-controls">
+          <div class="control-group">
+            <div class="control-group-title">反例系统（三者的线性近似完全相同！）</div>
+            <div style="font-size:0.84rem;font-family:Georgia,serif;line-height:1.6;">
+              $x' = -y + \mu x(x^2+y^2)$<br>
+              $y' = \phantom{-}x + \mu y(x^2+y^2)$<br>
+              <span style="color:var(--ink-muted);font-size:0.78rem;">雅可比矩阵 $A = \begin{pmatrix}0 &amp; -1\\ 1 &amp; 0\end{pmatrix}$，特征值 $\pm i$（实部为零！）</span>
+            </div>
+          </div>
+          <div class="control-group">
+            <div class="control-group-title">调节 ε、δ 与非线性系数 μ</div>
+            <div class="slider-row">
+              <label>μ</label>
+              <input type="range" id="st-mu" min="-1.5" max="1.5" step="0.1" value="-1">
+              <span class="slider-val" id="st-mu-val">-1.0</span>
+            </div>
+            <div class="slider-row">
+              <label>误差圆 ε</label>
+              <input type="range" id="st-eps" min="0.8" max="2.4" step="0.1" value="1.8">
+              <span class="slider-val" id="st-eps-val">1.8</span>
+            </div>
+            <div class="slider-row">
+              <label>初值圆 δ</label>
+              <input type="range" id="st-delta" min="0.2" max="1.6" step="0.05" value="0.7">
+              <span class="slider-val" id="st-delta-val">0.70</span>
+            </div>
+            <div class="lab-toolbar">
+              <button class="btn btn-primary" id="st-launch">释放扰动粒子</button>
+              <button class="btn" id="st-reset">重置</button>
+            </div>
+          </div>
+          <div class="readout-box">
+            <div class="readout-line"><span>极坐标方程</span><strong>r' = μr³, θ' = 1</strong></div>
+            <div class="readout-line"><span>当前最大半径 max r(t)</span><strong id="st-maxr">0.70</strong></div>
+            <div class="readout-line"><span>是否越界 (max r ≥ ε)</span><strong id="st-breach">否</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="module-footer">
+    <button class="btn complete-toggle" data-module="mod-6">标记模块 6 已完成</button>
+    <button class="btn btn-primary" onclick="jumpTo('mod-7')">下一步：模块 7 李雅普诺夫 V 函数直接法 →</button>
+  </div>
+</section>
+
+<!-- MODULE 7: §6.1.3 LYAPUNOV DIRECT METHOD -->
+<section id="mod-7" class="module-section">
+  <div class="module-header">
+    <div class="module-badges">
+      <span class="badge badge-ref">§6.1.3 李雅普诺夫第二方法</span>
+      
+      
+    </div>
+    <h2 class="module-title">7. 李雅普诺夫第二方法（V 函数法）</h2>
+    <p class="module-lead">当线性近似失效（出现实部为零的特征值）或需要判断全局稳定性时，我们不必解出轨线 $\boldsymbol{x}(t)$，而是构造一个辅助函数 $V(\boldsymbol{x})$ 并检查它沿解曲线的变化趋势。</p>
+  </div>
+
+  <div class="ped-block ped-problem">
+    <span class="ped-label">不用解方程，怎么判断轨线是否趋于原点？</span>
+    先看二阶阻尼系统 $x_1'=x_2,\;x_2'=-x_1-cx_2$（$c&gt;0$）。取到原点距离平方的一半：$V(x_1,x_2)=\frac{1}{2}(x_1^2+x_2^2)$。<br>
+    我们<strong>不需要解出 $x_1(t),x_2(t)$</strong>，只需用链式法则对 $t$ 求导：
+    <div class="eq-box">$$\dot{V}=\frac{\mathrm{d}}{\mathrm{d}t}V(x_1(t),x_2(t))=x_1x_1'+x_2x_2'=x_1x_2+x_2(-x_1-cx_2)=-cx_2^2\le 0.$$</div>
+    由此直接看出 $V(t)$ 随时间只减不增，解不会跑出最初所在的圆。李雅普诺夫第二方法就是把这一链式法则技巧推广到一般的正定函数 $V(\boldsymbol{x})$ 上。
+  </div>
+
+  <p>它的关键在于：对 $V\in C^1(\Omega)$（满足 $V(\boldsymbol{0})=0$），沿系统轨线求时间导数时根本不需要解出 $\boldsymbol{x}(t)$，直接用链式法则就能写成<strong>轨道导数</strong> $\dot{V}(\boldsymbol{x})=\nabla V(\boldsymbol{x})\cdot\boldsymbol{f}(\boldsymbol{x})$。如果 $V$ 在原点周围严格为正（正定），就相当于在原点周围挖了一口碗；如果当 $\|\boldsymbol{x}\|\to+\infty$ 时 $V(\boldsymbol{x})\to+\infty$，则称 $V$ <strong>径向无界</strong>（碗壁向无穷远无限抬高，轨线逃不出去）。</p>
+
+  <figure class="mini-figure" role="img" aria-label="正定函数的等值线与向内穿越的轨线">
+  <svg viewBox="0 0 500 212">
+    <g class="orbit">
+      <circle cx="190" cy="108" r="90"/>
+      <circle cx="190" cy="108" r="58"/>
+      <circle cx="190" cy="108" r="28"/>
+    </g>
+    <path d="M280 108C280 182 114 185 135 93S258 55 222 119 156 89 190 108" class="curve alt"/>
+    <circle cx="190" cy="108" r="4" class="dot"/>
+    <g class="svg-label">
+      <text x="304" y="54">外圈：较大的 V 值</text>
+      <text x="234" y="130">内圈：较小的 V 值</text>
+      <text x="199" y="109">V = 0</text>
+      <text x="302" y="166">轨线持续向内穿过等值线</text>
+    </g>
+  </svg>
+  <figcaption>无需先解出轨线方程。只要 $V$ 在原点附近正定且 $\dot{V}\le 0$，轨线就不可能从低值等值线穿回高值等值线，从而被限制在原点附近。</figcaption>
+</figure>
+<h3 class="subhead">7.1 正定函数与四个判定定理</h3>
+  <p style="font-size:0.94rem;">在线性代数中，实对称矩阵 $\boldsymbol{P}$ 对应的二次型 $V(\boldsymbol{x})=\boldsymbol{x}^\top\boldsymbol{P}\boldsymbol{x}$ 称为<strong>正定</strong>，是指 $V(\boldsymbol{0})=0$ 且对一切 $\boldsymbol{x}\neq\boldsymbol{0}$ 都有 $V(\boldsymbol{x})&gt;0$。李雅普诺夫第二方法沿用同样的术语：<strong>正定</strong>即在原点为 $0$、其余处严格大于 $0$；<strong>负定</strong>即其余处严格小于 $0$；<strong>半负定</strong>即允许某些非零点取 $0$，但绝不大于 $0$（$\dot{V}\le 0$）。</p>
+
+  <div class="ped-block ped-thm">
+    <span class="ped-label">定理 6.1–6.4（李雅普诺夫直接法与 LaSalle 不变性原理）</span>
+    设自治系统 $\dot{\boldsymbol{x}}=\boldsymbol{f}(\boldsymbol{x})$ 在含原点的开域 $\Omega$ 内满足存在唯一性条件且 $\boldsymbol{f}(\boldsymbol{0})=\boldsymbol{0}$，$V\in C^1(\Omega)$：
+    <ol>
+      <li><strong>稳定定理（6.1）</strong>：若 $V$ 正定且 $\dot{V}(\boldsymbol{x})\le 0$（半负定），则零解李雅普诺夫稳定。</li>
+      <li><strong>渐近稳定定理（6.2）</strong>：若 $V$ 正定且 $\dot{V}(\boldsymbol{x})&lt;0$（$\forall\boldsymbol{x}\neq\boldsymbol{0}$，严格负定），则零解渐近稳定。</li>
+      <li><strong>全局渐近稳定定理（6.3，Barbashin–Krasovskii）</strong>：若在全空间 $\mathbb{R}^n$ 上 $V$ 正定、$\dot{V}$ 严格负定，且 $V$ <strong>径向无界</strong>，则零解全局渐近稳定。</li>
+      <li><strong>LaSalle 不变性原理（6.4）</strong>：若 $\Omega$ 为紧致正不变集且 $\dot{V}\le 0$，记零耗散集 $E=\{\boldsymbol{x}\in\Omega:\dot{V}(\boldsymbol{x})=0\}$，$M$ 为 $E$ 中最大的不变集，则从 $\Omega$ 出发的每条轨线当 $t\to+\infty$ 时都趋于 $M$。</li>
+    </ol>
+  </div>
+
+  <details class="fold">
+    <summary>用紧球面与紧圆环把稳定、渐近稳定证出来（核心证明骨架）</summary>
+    <div class="fold-body">
+      <div class="proof-step"><strong>稳定定理：</strong>任取 $\varepsilon&gt;0$ 使闭球 $\overline{B_\varepsilon}\subset\Omega$。边界球面 $S_\varepsilon$ 是紧集且 $V$ 在其上严格为正，故取得正最小值 $m=\min_{S_\varepsilon}V&gt;0$。由连续性取 $\delta\in(0,\varepsilon)$ 使 $\|\boldsymbol{x}_0\|&lt;\delta\implies V(\boldsymbol{x}_0)&lt;m$。若轨线在某时刻 $t_1$ 首次碰上 $S_\varepsilon$，则 $m\le V(\boldsymbol{x}(t_1))\le V(\boldsymbol{x}_0)&lt;m$，矛盾！故轨线永远留在 $B_\varepsilon$ 内。</div>
+      <div class="proof-step"><strong>渐近稳定定理：</strong>沿轨线 $V(\boldsymbol{x}(t))$ 单调非增且有下界 $0$，必收敛于某个 $\ell\ge 0$。若 $\ell&gt;0$，由连续性存在 $\eta&gt;0$ 使 $\|\boldsymbol{x}\|&lt;\eta\implies V(\boldsymbol{x})&lt;\ell$，于是轨线永远被困在紧圆环 $A=\{\eta\le\|\boldsymbol{x}\|\le\varepsilon\}$ 内。因 $\dot{V}$ 在 $A$ 上连续且严格为负，有上界 $-k&lt;0$，积分得 $V(\boldsymbol{x}(t))\le V(\boldsymbol{x}_0)-kt\to-\infty$，与 $V\ge 0$ 矛盾！故 $\ell=0$，进而推出 $\|\boldsymbol{x}(t)\|\to 0$。</div>
+      <div class="proof-step"><strong>不稳定定理（6.5）提示：</strong>若原点任意小邻域内存在使 $V&gt;0$ 的点，且 $\dot{V}$ 在 $B_\varepsilon$ 上严格正定，同理会逼出 $V(\boldsymbol{x}(t))\to+\infty$，与紧球上连续函数有界矛盾。</div>
+      <div class="qed">∎</div>
+    </div>
+  </details>
+
+  <div class="ped-block ped-barrier">
+    <span class="ped-label">反例：全局渐近稳定需要径向无界条件</span>
+    考虑平面系统 $\dot{x}_1=\frac{-6x_1}{(1+x_1^2)^2}+2x_2,\;\dot{x}_2=\frac{-2(x_1+x_2)}{(1+x_1^2)^2}$ 与正定函数 $V=\frac{x_1^2}{1+x_1^2}+x_2^2$。直接算得交叉项恰好抵消：
+    $$\dot{V} = -\frac{12x_1^2}{(1+x_1^2)^4} - \frac{4x_2^2}{(1+x_1^2)^2} &lt; 0 \qquad (\forall\boldsymbol{x}\neq\boldsymbol{0}).$$
+    然而沿 $x_1$ 轴 $V(x_1,0)\to 1&lt;+\infty$，<strong>并不径向无界</strong>。在区域 $D=\{x_1\ge 2,\;x_2\ge 1\}$ 中从 $(2,2)$ 出发，积分估算表明轨线永远跌不到 $x_2=1$ 以下，且 $\dot{x}_1&gt;1$，于是 $x_1(t)\ge 2+t\to+\infty$，<strong>逃逸至无穷远</strong>！
+  </div>
+
+  <h3 class="subhead">7.2 构造 $V$ 函数的常用方法</h3>
+
+  <div class="ped-block ped-example">
+    <span class="ped-label">例题与线性系统的李雅普诺夫方程</span>
+    <ul>
+      <li><strong>物理能量法 + LaSalle（有阻尼单摆）</strong>：$\dot{\theta}=\omega,\;\dot{\omega}=-c\omega-\sin\theta$（$c&gt;0$）。取机械能 $V=\frac{1}{2}\omega^2+(1-\cos\theta)$，求导得 $\dot{V}=-c\omega^2\le 0$（仅仅半负定！）。但零耗散集 $\omega=0$ 中如果一直呆着，则 $\dot{\omega}=0\implies\sin\theta=0$，在局部 $|\theta|&lt;\pi$ 内只剩下原点 $\{(0,0)\}$，由 LaSalle 原理立刻证得局部渐近稳定。</li>
+      <li><strong>交叉项抵消法</strong>：$\dot{x}=-x+2y^2,\;\dot{y}=-2xy-y^3$（线性化含零特征值，第一方法完全失效）。取 $V=x^2+y^2$，算得 $\dot{V}=-2x^2+4xy^2-4xy^2-2y^4=-2(x^2+y^4)&lt;0$，加上 $V$ 径向无界，两行就证得全局渐近稳定！</li>
+      <li><strong>线性系统的李雅普诺夫方程</strong>：对 $\dot{\boldsymbol{x}}=\boldsymbol{A}\boldsymbol{x}$ 设 $V=\boldsymbol{x}^\top\boldsymbol{P}\boldsymbol{x}$，则 $\dot{V}=\boldsymbol{x}^\top(\boldsymbol{A}^\top\boldsymbol{P}+\boldsymbol{P}\boldsymbol{A})\boldsymbol{x}$。当所有 $\operatorname{Re}\lambda_i&lt;0$ 时，对任意对称正定 $\boldsymbol{Q}$，方程 $\boldsymbol{A}^\top\boldsymbol{P}+\boldsymbol{P}\boldsymbol{A}=-\boldsymbol{Q}$ 存在唯一对称正定解 $\boldsymbol{P}=\int_0^\infty\mathrm{e}^{\boldsymbol{A}^\top t}\boldsymbol{Q}\mathrm{e}^{\boldsymbol{A}t}\,\mathrm{d}t$。例如 $\boldsymbol{A}=\begin{bmatrix}-1&amp;2\0&amp;-2\end{bmatrix},\;\boldsymbol{Q}=\boldsymbol{E}$ 解得 $\boldsymbol{P}=\begin{bmatrix}1/2&amp;1/3\1/3&amp;7/12\end{bmatrix}$（$\det\boldsymbol{P}=13/72&gt;0$）。</li>
+      <li><strong>梯度系统与优化 ODE</strong>：对 $\dot{\boldsymbol{x}}=-\nabla U(\boldsymbol{x})$，取 $V=U(\boldsymbol{x})-U(\boldsymbol{x}^*)$ 得 $\dot{V}=-\|\nabla U\|^2\le 0$，孤立极小点自动局部渐近稳定。</li>
+    </ul>
+  </div>
+
+  <!-- INTERACTIVE LAB 7: LYAPUNOV V-FUNCTION CONTOUR & DAMPED PENDULUM -->
+  <details class="quick-check">
+  <summary>先自检：若 $V(x,y)=x^2+y^2$ 且算得 $\dot{V}=-x^2$，能否直接套用“$\dot{V}$ 负定 $\Rightarrow$ 渐近稳定”？</summary>
+  <p>不能。因为直线 $x=0$（$y\neq 0$）上 $\dot{V}=0$，它只是半负定而非负定；要判断渐近稳定，还须结合原方程检查轨线能否一直停留在 $\dot{V}=0$ 的集合上。</p>
+</details>
+<div class="lab-cue">切换“2D 等值线 / 3D 能量曲面 / 双视图”，同时观察状态点在相平面如何向内穿越等值线、以及 $V(t)$ 曲线是否单调下降。</div>
+<div class="lab-card" id="lab-lyapunov">
+    <div class="lab-header">
+      <div class="lab-title-group">
+        <span class="lab-tag">交互实验 7</span>
+        <h4 class="lab-title">李雅普诺夫函数 V 与阻尼单摆的稳定性</h4>
+      </div>
+      <div class="lab-presets">
+        <button class="btn btn-chip active" data-ly="damped">有阻尼 ($c=0.45$)</button>
+        <button class="btn btn-chip" data-ly="undamped">无阻尼守恒 ($c=0$)</button>
+        <button class="btn btn-chip" data-ly="strong">强阻尼 ($c=1.6$)</button>
+      </div>
+    </div>
+        <div class="lab-intro">
+      <div class="lab-intro-item"><strong>这个图在看什么</strong><p>展示有阻尼单摆的机械能函数 $V(\theta,\omega)=\frac{1}{2}\omega^2+(1-\cos\theta)$（可切 2D 等值线或 3D 曲面）以及右下角的 $V(t)$ 和 $\dot{V}(t)$ 曲线。</p></div>
+      <div class="lab-intro-item"><strong>你可以怎么调</strong><p>在“3D 能量曲面 / 2D 等值线 / 双视图”间切换，调节阻尼 $c$（设为 $0$ 对比无阻尼），或拖动 3D 视图旋转观察。</p></div>
+      <div class="lab-intro-item"><strong>你会看到什么</strong><p>当 $c=0$ 时 $\dot{V}\equiv 0$，能量守恒，轨线停留在同一条等值线上；当 $c>0$ 时 $\dot{V}=-c\omega^2\le 0$，能量随时间单调不增，轨线最终趋向原点。</p></div>
+    </div>
+    <div class="lab-body">
+      <div class="lab-grid">
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div class="cam-toolbar" style="border:1px solid var(--border);border-radius:7px;">
+            <span class="cam-label">视图模式</span>
+            <button class="cam-btn" data-lyview="2d">2D 等值线</button>
+            <button class="cam-btn active" data-lyview="3d">3D 能量曲面</button>
+            <button class="cam-btn" data-lyview="dual">双视图</button>
+            <button class="cam-btn" id="ly-reset-3d" style="margin-left:auto;">重置视角</button>
+          </div>
+          <div class="lyap-stage" id="lyap-stage">
+            <div class="canvas-wrap hidden-panel" id="lyap-wrap-2d">
+              <canvas id="canvas-lyap"></canvas>
+              <div class="canvas-caption">
+                <span>等值线地形：点击释放新初值</span>
+                <span id="ly-status">c = 0.45</span>
+              </div>
+            </div>
+            <div class="canvas-wrap is-3d" id="lyap-wrap-3d">
+              <canvas id="canvas-lyap-3d"></canvas>
+              <div class="canvas-caption">
+                <span>3D 曲面 $z = V(\theta,\omega)$ · 拖动旋转</span>
+                <span>状态点沿曲面轨迹移动</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="lab-controls">
+          <div class="control-group">
+            <div class="control-group-title">阻尼单摆：$\theta' = \omega,\; \omega' = -\sin\theta - c\omega$</div>
+            <div class="slider-row">
+              <label>阻尼 c</label>
+              <input type="range" id="ly-c" min="0" max="2.0" step="0.05" value="0.45">
+              <span class="slider-val" id="ly-c-val">0.45</span>
+            </div>
+            <div class="lab-toolbar">
+              <button class="btn btn-primary" id="ly-play">播放 / 暂停</button>
+              <button class="btn" id="ly-reset">重置初值</button>
+            </div>
+          </div>
+          <div class="canvas-wrap short" style="margin-top:0;">
+            <canvas id="canvas-lyap-energy"></canvas>
+            <div class="canvas-caption"><span>$V(t)$（绿）与 $\dot{V}(t) = -c\omega^2$（红）</span></div>
+          </div>
+          <div class="readout-box">
+            <div class="readout-line"><span>当前能量 V(θ, ω)</span><strong id="ly-v-val">0.000</strong></div>
+            <div class="readout-line"><span>沿轨线的导数 V̇ = −cω²</span><strong id="ly-dv-val">0.000</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="module-footer">
+    <button class="btn complete-toggle" data-module="mod-7">标记模块 7 已完成</button>
+    <button class="btn btn-primary" onclick="jumpTo('mod-8')">下一步：模块 8 平面奇点、极限环与判据 →</button>
+  </div>
+</section>

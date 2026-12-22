@@ -1,0 +1,304 @@
+<!-- MODULE 8: §6.2.1-6.2.4 SINGULARITIES & LIMIT CYCLES -->
+<section id="mod-8" class="module-section">
+  <div class="module-header">
+    <div class="module-badges">
+      <span class="badge badge-ref">§6.2.1–§6.2.2 奇点与极限环</span>
+      
+    </div>
+    <h2 class="module-title">8. 平面奇点与极限环</h2>
+    <p class="module-lead">在二维平面自治系统 $\dot{x}=P(x,y),\;\dot{y}=Q(x,y)$（$P,Q\in C^1$）中，因为时间平移不变和解的唯一性，<strong>两条不同的轨线绝不相交</strong>。于是每条轨线只有三种拓扑命运：停在<strong>奇点</strong>、绕成<strong>闭轨线</strong>，或者永不封闭地穿行。</p>
+  </div>
+
+  <h3 class="subhead">8.1 用迹 $\tau$ 与行列式 $\delta$ 分类平面奇点</h3>
+  <p style="font-size:0.94rem;">对于 $2\times 2$ 矩阵 $\boldsymbol{A}$，特征方程为 $\lambda^2-\tau\lambda+\delta=0$，其中 $\tau=\operatorname{tr}\boldsymbol{A}=\lambda_1+\lambda_2$，$\delta=\det\boldsymbol{A}=\lambda_1\lambda_2$。因此不用真正求出特征值，只看 $(\tau,\delta)$ 落在平面上的哪一区域（以及判别式 $\Delta=\tau^2-4\delta$ 的符号），就能判断奇点类型。</p>
+  <p>对于线性系统 $\dot{\boldsymbol{x}}=\boldsymbol{A}\boldsymbol{x}$，记 $\tau=\operatorname{tr}\boldsymbol{A},\;\delta=\det\boldsymbol{A},\;\Delta=\tau^2-4\delta$。当 $\delta\neq 0$ 时原点是唯一孤立奇点，全部形态由 $(\tau,\delta)$ 唯一决定：</p>
+
+  <div class="math-table-wrap">
+    <table class="math-table">
+      <thead>
+        <tr><th>判据区域</th><th>特征根形态</th><th>奇点名称</th><th>稳定性</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>$\delta &lt; 0$</td><td>异号实根</td><td><strong>鞍点（Saddle）</strong></td><td>不稳定（含分界线）</td></tr>
+        <tr><td>$\delta&gt;0,\;\tau&lt;0,\;\Delta&gt;0$</td><td>负相异实根</td><td><strong>稳定结点</strong></td><td>渐近稳定（慢模式决定切线）</td></tr>
+        <tr><td>$\delta&gt;0,\;\tau&gt;0,\;\Delta&gt;0$</td><td>正相异实根</td><td><strong>不稳定结点</strong></td><td>不稳定</td></tr>
+        <tr><td>$\delta&gt;0,\;\tau\neq 0,\;\Delta=0$</td><td>同号重实根</td><td><strong>星状结点 / 退化结点</strong></td><td>$\tau&lt;0$ 渐近稳定；$\tau&gt;0$ 不稳定</td></tr>
+        <tr><td>$\delta&gt;0,\;\tau&lt;0,\;\Delta&lt;0$</td><td>负实部共轭复根</td><td><strong>稳定焦点</strong></td><td>渐近稳定（代 $(1,0)$ 看 $a_{21}$ 判旋向）</td></tr>
+        <tr><td>$\delta&gt;0,\;\tau&gt;0,\;\Delta&lt;0$</td><td>正实部共轭复根</td><td><strong>不稳定焦点</strong></td><td>不稳定</td></tr>
+        <tr><td>$\delta&gt;0,\;\tau=0$</td><td>纯虚根 $\pm\mathrm{i}\beta$</td><td><strong>中心（Center）</strong></td><td>稳定，但不渐近稳定</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>对于非线性系统，只要所有特征值实部非零（<strong>双曲奇点</strong>），Hartman–Grobman 定理保证奇点附近与线性化系统<strong>拓扑共轭</strong>。不过有一个微妙陷阱：拓扑同胚不一定保留几何切线——在 $C^1$ 系统 $\dot{x}=-x+\frac{y}{\ln r},\;\dot{y}=-y-\frac{x}{\ln r}$ 中，原点雅可比矩阵是 $-\boldsymbol{E}$（星状结点），但极坐标下 $\dot{\theta}=\frac{1}{-\ln r}$ 积分发散到 $+\infty$，轨线其实绕着原点<strong>无限盘旋成稳定焦点</strong>。而当 $\tau=0,\;\delta&gt;0$（非双曲中心）时，必须借<strong>时间可逆对称性</strong>或<strong>局部正定守恒量</strong>才能确认非线性中心不会破缺。</p>
+
+  <figure class="mini-figure" role="img" aria-label="稳定结点、鞍点与中心三种典型局部相图">
+  <svg viewBox="0 0 540 176">
+    <g class="axis">
+      <path d="M20 82H160 M90 14V150 M200 82H340 M270 14V150 M380 82H520 M450 14V150"/>
+    </g>
+    <g class="curve">
+      <path d="M30 25Q30 68 90 82 M150 25Q150 68 90 82 M30 140Q35 102 90 82 M150 140Q145 102 90 82 M207 34Q245 44 252 72T320 139 M207 139Q245 128 252 95T320 34"/>
+      <circle cx="450" cy="82" r="25"/>
+      <circle cx="450" cy="82" r="46"/>
+    </g>
+    <g class="dot">
+      <circle cx="90" cy="82" r="3.8"/>
+      <circle cx="270" cy="82" r="3.8"/>
+      <circle cx="450" cy="82" r="3.8"/>
+    </g>
+    <g class="svg-label">
+      <text x="56" y="167">稳定结点 (δ&gt;0, τ&lt;0, Δ≥0)</text>
+      <text x="236" y="167">鞍点 (δ&lt;0)</text>
+      <text x="410" y="167">中心 (δ&gt;0, τ=0)</text>
+    </g>
+  </svg>
+  <figcaption>对比三种最常遇到的二维线性局部相图：两个同号负实根形成稳定结点，异号实根形成鞍点，一对纯虚共轭根形成中心（复根实部非零则为焦点）。</figcaption>
+</figure>
+<h3 class="subhead">8.2 极限环的存在性与不存在性判据</h3>
+  <p style="font-size:0.94rem;"><strong>Bendixson 判据的几何来源（格林公式）：</strong>如果平面上存在一条闭合轨线 $\Gamma$，它围成区域 $D$。沿 $\Gamma$ 每一点，向量场 $(P,Q)$ 都与曲线相切，因此它穿过边界的通量 $\oint_\Gamma (P\,\mathrm{d}y - Q\,\mathrm{d}x)=0$。由多元微积分的格林公式，这一积分等于 $\iint_D\left(\frac{\partial P}{\partial x}+\frac{\partial Q}{\partial y}\right)\mathrm{d}x\,\mathrm{d}y$。如果散度 $\frac{\partial P}{\partial x}+\frac{\partial Q}{\partial y}$ 在单连通区域内恒正或恒负，二重积分不可能为零，从而矛盾——因此该区域内不可能存在闭轨线。</p>
+  <p><strong>孤立的闭轨线</strong>叫做<strong>极限环（Limit Cycle）</strong>（注意线性中心的同心椭圆族连续铺满，并不是极限环）。在闭轨上作一条横截线段 $\Sigma$，把轨线绕一周后首次返回的位置记为 $P(s)$（<strong>庞加莱回归映射</strong>），就将周期轨线稳定性降维成了不动点导数判据：$|P'(s^*)|&lt;1$ 轨道渐近稳定，$|P'(s^*)|&gt;1$ 不稳定。</p>
+
+  <div class="ped-block ped-thm">
+    <span class="ped-label">闭轨存在性：Poincaré–Bendixson 定理</span>
+    若平面 $C^1$ 系统存在一个<strong>非空闭有界（紧致）正不变集</strong> $R\subset\mathbb{R}^2$ 且 $R$ 内<strong>不含任何奇点</strong>，则 $R$ 内至少存在一条闭轨线。这一定理依赖平面<strong>若尔当曲线定理</strong>，因此严格只在二维成立（三维空间可以诞生混沌奇异吸引子）。<br>
+    <strong>非径向示例</strong>：系统 $\dot{x}=-y+x(1-x^2-2y^2),\;\dot{y}=x+y(1-x^2-2y^2)$ 的唯一奇点是 $(0,0)$。计算 $r\dot{r}=r^2(1-x^2-2y^2)$：在内圆 $r=\frac{1}{2}$ 上有 $r\dot{r}\ge\frac{1}{8}&gt;0$（向外穿入环域），在外圆 $r=2$ 上有 $r\dot{r}\le -12&lt;0$（向内穿入环域），因此闭环域 $\{\frac{1}{2}\le r\le 2\}$ 内必至少有一条闭轨线！
+  </div>
+
+  <div class="ped-block ped-thm">
+    <span class="ped-label">闭轨不存在性：Bendixson–Dulac 判据</span>
+    设 $D\subseteq\mathbb{R}^2$ 为<strong>单连通区域</strong>（里面没有“洞”）。若存在 $B(x,y)\in C^1(D)$ 使加权散度 $\operatorname{div}(B\boldsymbol{f})=\frac{\partial(BP)}{\partial x}+\frac{\partial(BQ)}{\partial y}$ 在 $D$ 内不变号且不在任何开子集上恒为零，则 $D$ 内绝不存在完整落入 $D$ 的闭轨线。（取 $B\equiv 1$ 即 Bendixson 判据。）<br>
+    <strong>实战示例</strong>：竞争模型 $\dot{x}=x(a-bx-cy),\;\dot{y}=y(d-ex-fy)$ 在第一象限取 $B=\frac{1}{xy}$，得 $\operatorname{div}(B\boldsymbol{f})=-\frac{b}{y}-\frac{f}{x}&lt;0$，故正象限内不会出现自发周期振荡。
+  </div>
+
+  <div class="ped-block ped-barrier">
+    <span class="ped-label">反例：Bendixson 判据必须要求区域单连通</span>
+    对已知拥有单位圆极限环 $r=1$ 的系统 $\dot{x}=-y+x(1-x^2-y^2),\;\dot{y}=x+y(1-x^2-y^2)$，若在<strong>多连通</strong>的去心平面 $D=\mathbb{R}^2\setminus\{(0,0)\}$ 上取 $B=\frac{1}{x^2+y^2}$，直接算出 $\operatorname{div}(B\boldsymbol{f})\equiv -2&lt;0$ 处处严格为负！但这并不能排除 $r=1$，因为闭轨把“洞” $(0,0)$ 包在了里面，格林公式的前提被破坏了。
+  </div>
+
+  <!-- INTERACTIVE LAB 8: LIMIT CYCLES, DIVERGENCE & NULLCLINES -->
+  <details class="quick-check">
+  <summary>先自检：若在某个单连通区域内散度 $P_x+Q_y$ 既有正值也有负值，能否推出一定存在极限环？</summary>
+  <p>不能。Bendixson 判据只是“排除闭轨”的充分条件；散度变号仅说明该判据不适用，若要证明闭轨存在，需要改用 Poincaré–Bendixson 等存在性判据。</p>
+</details>
+<div class="lab-cue">调节分岔参数 $\mu$ 并从环内外分别放点，观察 $\mu$ 过零时孤立闭轨（极限环）怎样出现、以及内外轨线如何从两侧逼近它。</div>
+<div class="lab-card" id="lab-limitcycle">
+    <div class="lab-header">
+      <div class="lab-title-group">
+        <span class="lab-tag">交互实验 8</span>
+        <h4 class="lab-title">零斜线与极限环</h4>
+      </div>
+      <div class="lab-presets">
+        <button class="btn btn-chip active" data-lc="vdp">Van der Pol 振子</button>
+        <button class="btn btn-chip" data-lc="polar">极坐标极限环</button>
+        <button class="btn btn-chip" data-lc="semi">半稳定极限环</button>
+        <button class="btn btn-chip" data-lc="lv">Lotka–Volterra 生态</button>
+      </div>
+    </div>
+        <div class="lab-intro">
+      <div class="lab-intro-item"><strong>这个图在看什么</strong><p>在相平面上同时画出两条零斜线（$x'=0$ 和 $y'=0$）、方向场箭头，以及从不同初值出发的数值轨线。</p></div>
+      <div class="lab-intro-item"><strong>你可以怎么调</strong><p>切换不同模型（如 van der Pol 方程）或点击画布添加新的初始点，观察轨线的长期去向。</p></div>
+      <div class="lab-intro-item"><strong>你会看到什么</strong><p>两条零斜线的交点就是平衡点；对于存在稳定极限环的系统，无论从环内还是环外出发，轨线最终都会趋向同一个闭合曲线。</p></div>
+    </div>
+    <div class="lab-body">
+      <div class="lab-grid">
+        <div class="canvas-wrap tall">
+          <canvas id="canvas-lc"></canvas>
+          <div class="canvas-caption">
+            <span>点击相平面任意位置发射新轨线（可同时观察多条轨线收敛/排斥）</span>
+            <span id="lc-eq-short">x' = y, y' = μ(1−x²)y − x</span>
+          </div>
+        </div>
+        <div class="lab-controls">
+          <div class="control-group">
+            <div class="control-group-title">系统参数</div>
+            <div class="slider-row">
+              <label id="lc-p1-lbl">μ</label>
+              <input type="range" id="lc-p1" min="-1.0" max="3.0" step="0.1" value="1.2">
+              <span class="slider-val" id="lc-p1-val">1.2</span>
+            </div>
+            <div class="lab-toolbar">
+              <button class="btn btn-primary" id="lc-clear">清除用户轨线</button>
+              <button class="btn" id="lc-seed">投放对比轨线</button>
+            </div>
+          </div>
+          <div class="control-group">
+            <div class="control-group-title">辅助几何层</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+              <label class="check-pill"><input type="checkbox" id="lc-show-field" checked> 向量场</label>
+              <label class="check-pill"><input type="checkbox" id="lc-show-null" checked> 零斜线</label>
+              <label class="check-pill"><input type="checkbox" id="lc-show-div"> 散度色图</label>
+            </div>
+          </div>
+          <div class="readout-box" id="lc-info-box">
+            <div class="readout-line"><span>方程组</span><strong id="lc-sys-name">Van der Pol</strong></div>
+            <div class="readout-line"><span>奇点与性质</span><strong id="lc-sing-info">(0,0) 不稳定焦点</strong></div>
+            <div class="readout-line"><span>闭轨 / 极限环</span><strong id="lc-cycle-info">存在唯一稳定极限环</strong></div>
+            <div class="readout-line"><span>散度 div(P,Q)</span><strong id="lc-div-info">μ(1−x²) 变号!</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="lab-guide">
+      <div><h5>操作引导</h5><p>在 Van der Pol 模式下勾选“散度色图”，观察为何绿色负散度区与红色正散度区并存（Bendixson 不适用）；再分别在原点附近与远方点击发射轨线。</p></div>
+      <div><h5>观察目标</h5><p>无论是从内部还是外部出发，Van der Pol 轨线都被牢牢吸向同一条封闭曲线（稳定极限环）；在“半稳定极限环”中，圆内趋向圆周，圆外却发散远离！</p></div>
+      <div><h5>数学解释</h5><p>在 $|x|&lt;1$ 时阻尼系数为负（注入能量），在 $|x|&gt;1$ 时阻尼为正（耗散能量），能量收支平衡催生了孤立的自激振荡闭轨。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 8B: §6.2.3 GLOBAL PHASE PORTRAITS -->
+<section id="mod-8b" class="module-section">
+  <div class="module-header">
+    <div class="module-badges">
+      <span class="badge badge-ref">§6.2.3 平面图貌与零斜线</span>
+      
+    </div>
+    <h2 class="module-title">9. 平面相图与零斜线法</h2>
+    <p class="module-lead">面对一般的二维非线性自治系统，通常无法求出解析通解。零斜线法通过确定 $x'$ 与 $y'$ 的正负号区域，画出轨线的大致走向。</p>
+  </div>
+
+  <div class="ped-block ped-problem">
+    <span class="ped-label">为什么先画 $P(x,y)=0$ 和 $Q(x,y)=0$？</span>
+    曲线 $P(x,y)=0$（$x'=0$，切线竖直）和 $Q(x,y)=0$（$y'=0$，切线水平）把平面分成若干区域。在每个区域内部，$x'$ 和 $y'$ 的符号固定不变，因此轨线只能朝单一的象限方向前进（右上、右下、左上或左下）；而两条曲线的交点恰好就是平衡点。结合各平衡点的局部类型，就能定性确定全局相图。
+  </div>
+
+  <div class="ped-block ped-heuristic">
+    <span class="ped-label">绘制平面相图的四个基本步骤</span>
+    <ol>
+      <li><strong>求零斜线（Nullclines）与奇点</strong>：分别画出 $x'=P(x,y)=0$（垂直切线）和 $y'=Q(x,y)=0$（水平切线）。两条零斜线的交点就是全部奇点！</li>
+      <li><strong>划分符号区域</strong>：零斜线把平面切成若干块，在每一块里判定 $(P, Q)$ 的正负号，立刻得到轨线的粗略流向（东北 ↗、东南 ↘、西南 ↙、西北 ↖）。</li>
+      <li><strong>局部分类奇点</strong>：在每个奇点处计算雅可比矩阵 $A$ 的特征值，确定它是鞍点、结点、焦点还是中心；若为鞍点，标记分界线方向。</li>
+      <li><strong>检查闭轨与无穷远趋势</strong>：用 Bendixson 判据排除不可能有闭轨的区域，用 Poincaré–Bendixson 环域定理寻找极限环，最后顺着矢量方向平滑连线！</li>
+    </ol>
+  </div>
+
+  <figure class="mini-figure" role="img" aria-label="Lotka-Volterra 零斜线 x=1 与 y=1 把第一象限分四块">
+  <svg viewBox="0 0 480 220">
+    <path d="M45 182H436 M45 182V16" class="axis"/>
+    <path d="M239 182V16 M45 98H436" class="dash"/>
+    <circle cx="239" cy="98" r="4.8" class="dot"/>
+    <g class="svg-label">
+      <text x="98" y="50">x' &lt; 0, y' &lt; 0  ↙</text>
+      <text x="292" y="50">x' &lt; 0, y' &gt; 0  ↖</text>
+      <text x="98" y="148">x' &gt; 0, y' &lt; 0  ↘</text>
+      <text x="292" y="148">x' &gt; 0, y' &gt; 0  ↗</text>
+      <text x="247" y="92">(1, 1)</text>
+      <text x="223" y="201">x = 1</text>
+      <text x="8" y="94">y = 1</text>
+      <text x="424" y="200">x</text>
+      <text x="30" y="15">y</text>
+    </g>
+  </svg>
+  <figcaption>以 $x'=x(1-y),\ y'=y(x-1)$ 为例：两条内部零斜线 $x=1$ 和 $y=1$ 把第一象限分成四个符号不变的区域，箭头仅标出速度分量的正负方向。</figcaption>
+</figure>
+<details class="quick-check">
+  <summary>先自检：在上述方程中，若某时刻状态位于 $x&gt;1,\ 0&lt;y&lt;1$ 区域，这一瞬间轨线朝哪边移动？</summary>
+  <p>此时 $x'=x(1-y)&gt;0$ 且 $y'=y(x-1)&gt;0$，轨线朝右上方移动；进入 $y&gt;1$ 区域后水平速度就会变负，开始向左上方转弯。</p>
+</details>
+
+  <div class="ped-block ped-example">
+    <span class="ped-label">典型例题 9.1（Lotka–Volterra 捕食者–猎物模型的全局相图）</span>
+    $$\begin{cases} x' = x(\alpha - \beta y), \\ y' = y(-\gamma + \delta x), \end{cases} \qquad x, y \ge 0,\; \alpha,\beta,\gamma,\delta &gt; 0.$$
+    零斜线给出两个奇点：原点 $O(0,0)$（鞍点，沿 $x$ 轴发散、沿 $y$ 轴衰减）与正平衡点 $E(\gamma/\delta, \alpha/\beta)$（线性化特征值为 $\pm i\sqrt{\alpha\gamma}$，临界中心）。<br>
+    进一步可直接分离变量找到<strong>首次积分</strong>：
+    $$H(x, y) = \delta x - \gamma \ln x + \beta y - \alpha \ln y = \text{const}.$$
+    由于 $H(x,y)$ 在 $E$ 处取得严格全局极小值，所有位于第一象限的等值线都是<strong>嵌套封闭曲线</strong>！这严格证明了 $E$ 确实是<strong>中心</strong>（而非焦点），且捕食者与猎物种群会呈周期性振荡（可回到上方实验 8 切换到 Lotka–Volterra 验证）。
+  </div>
+
+  <div class="module-footer">
+    <button class="btn complete-toggle" data-module="mod-8b">标记模块 9 已完成</button>
+    <button class="btn btn-primary" onclick="jumpTo('mod-quiz')">下一步：综合自测 →</button>
+  </div>
+</section>
+
+<!-- MODULE 9: §6.2.5 PHASE PORTRAIT & BIFURCATIONS -->
+
+<section id="mod-quiz" class="module-section">
+  <div class="module-header">
+    <div class="module-badges">
+      <span class="badge badge-ref">综合练习 · 第 5–6 章</span>
+      
+    </div>
+    <h2 class="module-title">综合自测（第 5–6 章）</h2>
+    <p class="module-lead">以下 6 道精选题目分别检验“解空间与刘维尔公式”“矩阵指数与特征值”“拉普拉斯变换”“稳定性定义与反例”“V 函数直接法”和“极限环判据”。点击选项立即判分。</p>
+  </div>
+
+  <div class="quiz-card" id="chapter-quiz">
+    <div class="quiz-q" data-answer="B">
+      <div><strong>1. （§5.1.1 刘维尔公式）</strong> 设 $\Phi(t)$ 是二维齐次系统 $\mathbf{x}' = A(t)\mathbf{x}$ 的解矩阵，已知 $\operatorname{tr} A(t) \equiv 0$ 且 $\det\Phi(0) = 3$。那么 $\det\Phi(5)$ 等于：</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" data-opt="A">A. $3e^5$</button>
+        <button class="quiz-opt" data-opt="B">B. $3$</button>
+        <button class="quiz-opt" data-opt="C">C. $0$</button>
+        <button class="quiz-opt" data-opt="D">D. 信息不足，需知道非对角元素</button>
+      </div>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-q" data-answer="C">
+      <div><strong>2. （§5.2.1 矩阵指数）</strong> 对任意两个 $n$ 阶方阵 $A, B$，下列哪一个命题<strong>一定正确</strong>？</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" data-opt="A">A. $e^{A+B} = e^A e^B$</button>
+        <button class="quiz-opt" data-opt="B">B. 若 $A$ 不可逆，则 $e^A$ 不可逆</button>
+        <button class="quiz-opt" data-opt="C">C. $(e^A)^{-1} = e^{-A}$ 且 $\det(e^A) = e^{\operatorname{tr}A}$</button>
+        <button class="quiz-opt" data-opt="D">D. $e^{A^2} = (e^A)^2$</button>
+      </div>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-q" data-answer="A">
+      <div><strong>3. （§5.2.2 特征值稳定性）</strong> 若常系数系统 $\mathbf{x}' = A\mathbf{x}$ 的特征值为 $\lambda_1 = \lambda_2 = 0$，且对应一个 $2\times 2$ 不可对角化的若尔当块 $\begin{pmatrix}0 &amp; 1\\0 &amp; 0\end{pmatrix}$，则其零解：</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" data-opt="A">A. 不稳定（因为解中出现线性增长项 $t$）</button>
+        <button class="quiz-opt" data-opt="B">B. 李雅普诺夫稳定，但不渐近稳定</button>
+        <button class="quiz-opt" data-opt="C">C. 渐近稳定</button>
+        <button class="quiz-opt" data-opt="D">D. 无法判定</button>
+      </div>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-q" data-answer="D">
+      <div><strong>4. （§5.3 拉普拉斯变换）</strong> 矩阵指数 $e^{At}$ 的拉普拉斯变换 $\mathcal{L}[e^{At}](s)$ 等于：</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" data-opt="A">A. $sI - A$</button>
+        <button class="quiz-opt" data-opt="B">B. $(sI + A)^{-1}$</button>
+        <button class="quiz-opt" data-opt="C">C. $s(sI - A)^{-1}$</button>
+        <button class="quiz-opt" data-opt="D">D. $(sI - A)^{-1}$</button>
+      </div>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-q" data-answer="B">
+      <div><strong>5. （§6.1.2 线性近似失效）</strong> 二维非线性系统在原点处雅可比矩阵的特征值为 $\lambda = \pm 3i$。据此我们能断言原系统的零解：</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" data-opt="A">A. 一定是稳定的中心</button>
+        <button class="quiz-opt" data-opt="B">B. 无法仅凭线性近似判定，必须考察高阶非线性项</button>
+        <button class="quiz-opt" data-opt="C">C. 一定是渐近稳定的焦点</button>
+        <button class="quiz-opt" data-opt="D">D. 一定不稳定</button>
+      </div>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-q" data-answer="A">
+      <div><strong>6. （§6.2.2 极限环不存在性）</strong> 考虑平面系统 $x' = x^3 + y,\; y' = -x + y^3$。在整个 $\mathbb{R}^2$ 上，关于闭轨的说法正确的是：</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" data-opt="A">A. 不存在任何闭轨（因散度 $\operatorname{div} = 3x^2+3y^2 \ge 0$ 不变号且不恒为零）</button>
+        <button class="quiz-opt" data-opt="B">B. 原点是中心，周围有无穷多闭轨</button>
+        <button class="quiz-opt" data-opt="C">C. 必存在至少一条稳定极限环</button>
+        <button class="quiz-opt" data-opt="D">D. 无法使用 Bendixson 判据</button>
+      </div>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:14px;">
+      <div id="quiz-score-lbl" style="font-weight:700;color:var(--accent);">当前得分：0 / 6</div>
+      <button class="btn" id="quiz-reset-btn">重置自测</button>
+    </div>
+  </div>
+
+  <div class="module-footer">
+    <button class="btn complete-toggle" data-module="mod-quiz">标记综合自测已完成</button>
+    <button class="btn" onclick="jumpTo('mod-0')">↑ 返回导论与知识地图</button>
+  </div>
+</section>
