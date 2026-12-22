@@ -6,7 +6,7 @@
 
 **Developed by ToMath-cat with the assistance of Gemini and ChatGPT.**
 
-> **发布准备版（私有）**：当前包含两门课程的教学原型。AI 辅助生成，尚未开展完整、独立的数学内容审核或学习效果实证评估，可能存在推导、公式或交互错误；请结合教材及其他可靠资料核对。第三方材料的权利核查尚未全面完成；不是正式教材。
+> **公开教育实践原型**：当前包含两门课程的教学原型。AI 辅助生成，尚未开展完整、独立的数学内容审核或学习效果实证评估，可能存在推导、公式或交互错误；请结合教材及其他可靠资料核对。第三方材料的权利核查尚未全面完成；不是正式教材。
 
 ## 课程
 
@@ -15,7 +15,7 @@
 | 数学分析 | 第 21–22 章：重积分、曲面积分及向量分析 | 从小块面积、局部线性化和定向出发，逐步引入积分与边界定理 | [演示](https://surface-area-lab-math.bigpetunia32.chatgpt.site/) |
 | 常微分方程 | 第 5–6 章非星号核心内容：线性方程组、矩阵指数、拉普拉斯变换、稳定性和平面相图 | 讲义、反例、自检、计算与图形实验结合（源码 v9） | [演示](https://ode-ch5-ch6-lab.bigpetunia32.chatgpt.site/) |
 
-ODE 仓库源码为 v9；线上演示版本以实际部署为准。
+ODE 仓库源码及在线演示均已更新至 v9。
 
 ## 本地运行
 
@@ -52,4 +52,4 @@ No independent mathematical review or empirical learning-effect evaluation has b
 
 ---
 
-**English summary:** AI-assisted interactive learning prototypes for undergraduate mathematical analysis and ODEs. The goal is to make definitions and derivations intelligible through mathematical motivation, visualizations, worked examples and self-checks. This is a pre-release educational portfolio, not a validated learning intervention or an officially endorsed textbook.
+**English summary:** AI-assisted interactive learning prototypes for undergraduate mathematical analysis and ODEs. The goal is to make definitions and derivations intelligible through mathematical motivation, visualizations, worked examples and self-checks. This is an educational portfolio prototype, not a validated learning intervention or an officially endorsed textbook.
