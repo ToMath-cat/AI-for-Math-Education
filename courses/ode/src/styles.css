@@ -1384,13 +1384,18 @@ table.math-table tr:last-child td { border-bottom: none; }
   overflow-x: auto;
 }
 
-.role-grid > div span {
+.role-grid > div > span {
   display: block;
-  font-size: 0.78rem;
+  font-size: 0.84rem;
   font-weight: 700;
-  letter-spacing: 0.02em;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
   color: var(--accent);
-  margin-bottom: 6px;
+  margin-bottom: 8px;
+}
+
+.role-grid > div .role-math .katex {
+  font-size: 0.96em;
 }
 
 .role-grid > div p,

@@ -5,10 +5,13 @@
 | 课程 | 快照 |
 | --- | --- |
 | 数学分析 | ChatGPT Site v5，原发布源码 1cc2fe591deddc7083409e229e07bb0ac5de00b2 |
-| ODE | 用户上传 ode_ch5_ch6_source_v8.zip，ChatGPT Site v3，发布源码 33eb216637e080ed347c33107accbc3c0fff835a |
+| ODE（当前） | 用户上传 ode_ch5_ch6_source_v9.zip，ChatGPT Site 保存版本 4，源码 685fcfab21c92c512e77aa76efe73fa4adb0c6d4 |
+| ODE（历史） | 用户上传 ode_ch5_ch6_source_v8.zip，ChatGPT Site v3，发布源码 33eb216637e080ed347c33107accbc3c0fff835a |
 
-ODE 的网页文件与用户上传最终版一致；构建脚本的输出路径适配仓库。原始网页及生成产物同时保留，避免内容变更意外进入首个快照。
+ODE v9 仅调整 role-grid 样式（标题排版与 KaTeX 字号），教学正文、交互脚本未变；网页文件与用户上传版本一致；构建脚本的输出路径适配仓库。原始网页及生成产物同时保留，避免内容变更意外进入首个快照。
 
 教材参考：华东师范大学数学系编《数学分析》第五版下册（第21–22章）；王高雄等《常微分方程》第四版（第5–6章）。教材为课程范围和符号参考，不代表出版社认可本站内容；正式发布前须核对教材来源、引用及改编权限。
+
+本项目由 ToMath-cat 在 Gemini 和 ChatGPT 的帮助下完成。
 
 AI 参与：ChatGPT 参与数学分析原型制作及 ODE 初版诊断、试改、发布；Gemini 参与 ODE 的独立迭代。具体贡献依现有记录描述，不将 AI 生成内容声明为人工原创。
