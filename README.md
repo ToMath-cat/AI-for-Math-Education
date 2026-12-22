@@ -2,7 +2,7 @@
 
 面向数学本科生的交互式学习网站实验：用数学问题驱动概念建立，以可视化和推导连接抽象定义与解题方法。
 
-> **发布准备版（私有）**：当前包含两门课程的教学原型。AI 辅助生成，尚未完成版权与数学内容的逐项独立审核；不是正式教材，也没有经过学习效果实证验证。
+> **发布准备版（私有）**：当前包含两门课程的教学原型。AI 辅助生成，尚未开展完整、独立的数学内容审核或学习效果实证评估，可能存在推导、公式或交互错误；请结合教材及其他可靠资料核对。第三方材料的权利核查尚未全面完成；不是正式教材。
 
 ## 课程
 
@@ -34,7 +34,15 @@ ODE 使用 CDN 加载 KaTeX，离线时数学排版可能无法正常渲染。�
 
 ## 贡献与署名
 
-项目方向、学习需求、反馈和版本选择由 ToMath-cat 提出与确认；ChatGPT、Gemini 参与内容与代码生成、改写及迭代。提交建议时请标明具体数学陈述、例题或交互的复现步骤。项目暂未选定开源许可，第三方资料仍受各自许可约束。
+项目方向、学习需求、反馈和版本选择由 ToMath-cat 提出与确认；ChatGPT、Gemini 参与内容与代码生成、改写及迭代。提交建议时请标明具体数学陈述、例题或交互的复现步骤。
+
+## 许可 / License
+
+项目采用 [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE)；许可文本来自 [the-shop/mitnc](https://github.com/the-shop/mitnc)。这是 MIT 风格的源码可用许可，排除 Anthropic 及其所定义的相关方，并非 OSI 认可的开源许可。
+
+授权范围仅限 ToMath-cat 有权授权的原创代码、原创图形和原创教学内容；第三方字体等材料继续适用其原有许可，教材及未确认具有再授权权利的第三方或衍生材料不纳入本许可。详见 [第三方材料与授权](docs/THIRD-PARTY.md)。
+
+No independent mathematical review or empirical learning-effect evaluation has been completed. The source-available license applies only to material the project is entitled to license; third-party rights are reserved.
 
 ---
 
