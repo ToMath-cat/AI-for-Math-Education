@@ -250,9 +250,9 @@ function drawRing(cam){
  for(let k=1;k<10;k++)path(samples(0,pi*2,100,t=>T(k/10,t)),line,.65);
  arrow(add(O,-S*1.18,0),add(O,S*1.26,0),muted,1.1);arrow(add(O,0,S*1.2),add(O,0,-S*1.22),muted,1.1);
  path([T(1,a),O,T(1,b)],blue,1.3);path(samples(a,b,40,t=>T(1,t)).concat(samples(b,a,40,t=>T(.9,t))),orange,1.8,'#ffae3666',null,true);
- path(samples(a,b,40,t=>T(.36,t)),blue,1.4);txt('Δφ',T(.53,(a+b)/2),blue,16);
+ path(samples(a,b,40,t=>T(.36,t)),blue,1.4);txt('Δθ',T(.53,(a+b)/2),blue,16);
  txt('R',add(T(.71,a),0,14),ink,18);txt('O',add(O,-12,12));txt('Δr',add(T(.965,a),19,-3),orange,16);
- txt('R Δφ',T(1.23,(a+b)/2),orange,17);return
+ txt('R Δθ',T(1.23,(a+b)/2),orange,17);return
  }
  let R=val('radius'),z=r=>r*r/2,off=-.4,pt=(r,u,Z=z(r))=>[r*cos(u),r*sin(u),Z];
  let P=autoCam(cam,[...samples(0,2*pi,50,u=>pt(R,u)),...samples(0,2*pi,50,u=>pt(R,u,off))],.8,.82);
@@ -419,7 +419,7 @@ function drawColumn(){
  dot(pc,4,orange);dot(P(x,.5),3.6,orange);
  txt('y',[a-12,base-D-6]);txt('x',[a+D+12,base+15]);txt('x',[b+D+12,base+15]);
  txt('F(x)',[b+10,base-D+6],ink,15,'left');
- txt('固定一列',[a+D/2,base-D-27],ink,small?14:16,'center','bold');
- txt('逐列累加',[b+D/2,base-D-27],ink,small?14:16,'center','bold')
+ txt('平面区域 D',[a+D/2,base-D-27],ink,small?14:16,'center','bold');
+ txt('列积分图像',[b+D/2,base-D-27],ink,small?14:16,'center','bold')
 }
 

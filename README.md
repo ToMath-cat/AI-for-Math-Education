@@ -12,10 +12,22 @@
 
 | 课程 | 范围 | 教学设计 | 在线演示 |
 | --- | --- | --- | --- |
-| 数学分析 | 第 21–22 章：重积分、曲面积分及向量分析 | 从小块面积、局部线性化和定向出发，逐步引入积分与边界定理 | [演示](https://surface-area-lab-math.bigpetunia32.chatgpt.site/) |
+| 数学分析 | 第 21–22 章：重积分、曲面积分及向量分析 | 从小块面积、局部线性化和定向出发，逐步引入积分与边界定理（Site v9） | [演示](https://surface-area-lab-math.bigpetunia32.chatgpt.site/) |
 | 常微分方程 | 第 5–6 章非星号核心内容：线性方程组、矩阵指数、拉普拉斯变换、稳定性和平面相图 | 讲义、反例、自检、计算与图形实验结合（源码 v9） | [演示](https://ode-ch5-ch6-lab.bigpetunia32.chatgpt.site/) |
 
-ODE 仓库源码及在线演示均已更新至 v9。
+ODE 仓库源码及在线演示均为 v9；数学分析已同步至 2026-12-25 发布的 ChatGPT Site v9。
+
+### 2026-12-25 · 数学分析教学优化 / Teaching update
+
+本次主要解决从几何对象到抽象公式之间的理解跳跃：先构造对象、明确符号与映射关系，再用连续静态图解展开推导，最后以原有交互实验验证结论。第 2–7 讲新增 71 幅分步 SVG 图解，保留原有交互；第 1 讲在本次优化中未改动。
+
+- 第 2 讲：从原积分域选择新坐标，分步展示线性换元、行列式面积因子与非线性局部线性化。
+- 第 3–4 讲：补充球坐标体积元、投影与曲面片/切平面片的区别，以及参数化、偏导向量和叉积的关系。
+- 第 5–7 讲：强化曲面定向、向量面积元及有向投影，区分梯度/散度/旋度的对象，并解释 Gauss/Stokes 公式的边界、方向和适用条件。
+
+主要符号向华东师大《数学分析》第五版靠拢，必要辅助记号明确其含义。目标是使核心推导无需操作控件也能理解；不声称已经验证学习效果。
+
+The update emphasizes geometric-to-symbolic reasoning through step-by-step static illustrations, while retaining interactive demonstrations for verification. Lessons 2–7 clarify coordinate changes, volume and surface elements, oriented flux, vector differential operators, and boundary theorems; the mathematical review and learning-effect caveats still apply.
 
 ## 本地运行
 

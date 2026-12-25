@@ -4,9 +4,12 @@
 
 | 课程 | 快照 |
 | --- | --- |
-| 数学分析 | ChatGPT Site v5，原发布源码 1cc2fe591deddc7083409e229e07bb0ac5de00b2 |
+| 数学分析（当前） | 2026-12-25 ChatGPT Site v9，发布源码 2b86d9878aaf59c836ef2e7cbf3f15520c72a80b |
+| 数学分析（历史） | ChatGPT Site v5，原发布源码 1cc2fe591deddc7083409e229e07bb0ac5de00b2 |
 | ODE（当前） | 用户上传 ode_ch5_ch6_source_v9.zip，ChatGPT Site 已发布版本 4，源码 685fcfab21c92c512e77aa76efe73fa4adb0c6d4 |
 | ODE（历史） | 用户上传 ode_ch5_ch6_source_v8.zip，ChatGPT Site v3，发布源码 33eb216637e080ed347c33107accbc3c0fff835a |
+
+数学分析 v9 同步完整静态发布目录（不包含 Site 身份配置）。12月25日的教学优化集中在第2–7讲，基于用户反馈及对教学路径的逐讲审查，以分步图解建立几何对象和公式的对应，优先改善换元、曲面参数化和通量。第1讲当日未修改；仓库由此前 v5 完整同步至 v9。
 
 ODE v9 仅调整 role-grid 样式（标题排版与 KaTeX 字号），教学正文、交互脚本未变；网页文件与用户上传版本一致；构建脚本的输出路径适配仓库。原始网页及生成产物同时保留，避免内容变更意外进入首个快照。
 

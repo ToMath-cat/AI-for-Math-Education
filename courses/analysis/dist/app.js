@@ -43,7 +43,7 @@ range('parts','tiles',()=>{
 range('gamma','normal',()=>{let c=cos(val('gamma')*rad);set('cos4',fmt(c));set('j4',fmt(1/c))},x=>x+'°');
 function updateDensity(){let k=val('coef'),v=val('sample');set('sampletext','橙色格中心 P 的高度为 '+fmt(2*v)+'，面密度为 '+fmt(1+2*k*v)+'。这一格的质量约为 '+fmt(.01*sqrt(3)*(1+2*k*v),5)+'。');set('rho5',fmt(1+k));set('m5',fmt((1+k)*sqrt(3)));set('note5',k?'相对两点的平均高度为 1，平均密度为 1 + k。改变 k 只影响密度，薄板的形状和面积保持不变。':'取 k = 0，每一点的密度都是 1。此时质量和面积的数值相同。')}
 range('coef','density',updateDensity);range('sample','density',updateDensity);
-let rr=range('radius','ring',()=>{let r=val('radius'),base=pi*r*r,a=2*pi/3*((1+r*r)**1.5-1);set('base6',fmt(base));set('a6',fmt(a));set('avg6',fmt(a/base));set('j6',fmt(hypot(1,r)));set('ringflat','扇环外半径为 '+fmt(r)+'，内半径为 '+fmt(.9*r)+'。取 Δφ = 0.87 弧度，橙色扇环的精确面积为 '+fmt(.5*.87*.19*r*r,5)+'。用外弧长乘宽度得 '+fmt(.87*.1*r*r,5)+'，两者只差 (Δr)² Δφ / 2。')});
+let rr=range('radius','ring',()=>{let r=val('radius'),base=pi*r*r,a=2*pi/3*((1+r*r)**1.5-1);set('base6',fmt(base));set('a6',fmt(a));set('avg6',fmt(a/base));set('j6',fmt(hypot(1,r)));set('ringflat','扇环外半径为 '+fmt(r)+'，内半径为 '+fmt(.9*r)+'。取 Δθ = 0.87 弧度，橙色扇环的精确面积为 '+fmt(.5*.87*.19*r*r,5)+'。用外弧长乘宽度得 '+fmt(.87*.1*r*r,5)+'，两者只差 (Δr)² Δθ / 2。')});
 group('ring',v=>{state.ringflat=v==='flat';$('ringflat').hidden=!state.ringflat;$('ring3').hidden=state.ringflat;rr()});
 state.tri='3';
 let slice=range('slice','tri',()=>{
@@ -69,14 +69,14 @@ all('[data-reset]').forEach(el=>el.onclick=()=>{if(el.dataset.reset==='slope')do
 if($("demo")){
 let playing=false,animId,startTime=0,elapsed=0;
 function play(){
- let d=$('demo');d.classList.toggle('playing',playing);d.querySelector('span').textContent=playing?'暂停演示':elapsed?'继续演示':'投影演示';
+ let d=$('demo');d.classList.toggle('playing',playing);d.querySelector('span').textContent=playing?'暂停演示':elapsed?'继续演示':page===0?'底面与柱高':'投影演示';
 }
 function tick(now){
  if(!playing)return;
  if(!startTime)startTime=now;
  let t=(elapsed+now-startTime)/1000;
  let u=clip(t<3?t/2.15:1-(t-3)/1.85);state.demo=u*u*(3-2*u);
- set('hint',t<2.15?'沿竖直方向投影':t<3?'水平投影面积':'恢复曲面面积');
+ set('hint',page===0?(t<2.15?'降低柱高':t<3?'底面积仍为 1':'恢复取样高度'):t<2.15?'沿竖直方向投影':t<3?'水平投影面积':'恢复曲面面积');
  drawings.hero.draw();
  if(t>=4.9){playing=false;elapsed=startTime=0;set('hint','拖动旋转');play();return}
  animId=requestAnimationFrame(tick)
@@ -102,23 +102,12 @@ function track(){
  let current=document.querySelector('.track [aria-current]'),nav=current.parentNode;
  nav.scrollLeft=Math.max(0,current.offsetLeft-nav.clientWidth*.45);
 }
-const mobile=matchMedia('(max-width:960px)');
-let figs=all('section>.row').map(row=>{
- let fig=row.querySelector('figure'),id=fig.querySelector('canvas').id;
- let pos=({normal:1,boxes:1,mobius:1,pipe:1,balance:1,cylcell:1,height:3,tan:2,tiles:3,density:3,sums:5,through:3,slope:3,grad:3,jac:3,diverge:2,spin:2})[id]||2;
- let at=row.querySelector('article>p:nth-of-type('+pos+')')||row.querySelector('article>p');
- while(at.nextElementSibling?.classList.contains('eq'))at=at.nextElementSibling;
- return {fig,row,at}
-});
-function layout(){if(big.open)return;figs.forEach(({fig,row,at})=>{if(mobile.matches){at.after(fig);fig.classList.add('mobilelab')}else{row.append(fig);fig.classList.remove('mobilelab')}});track()}
-mobile.addEventListener('change',layout);big.addEventListener('close',layout);
-
 if(page===3){let questions=[
  ['保持水平投影不变','平面 z = 2x − y + 5 覆盖单位正方形，它的面积是多少？',['√5','√6','√10','6'],1,'平移常数不影响边向量。先找出两个斜率。','p = 2，q = −1。局部倍数为 √(1 + 4 + 1) = √6，投影面积为 1。√10 是两条边长的乘积，忽略了夹角。'],
  ['识别隐藏的直角条件','平面 z = px + qy 上，何时能把沿两个坐标方向的实际边长直接相乘？',['只要 p = q','只要 p 和 q 都非负','当且仅当 pq = 0','任何时候都可以'],2,'写下 (1, 0, p) 与 (0, 1, q) 的点积。','点积等于 pq。非零向量垂直时点积才为零。两个坡度都不为零时，水平投影虽然正交，实际边却不正交。'],
  ['区分局部与整体','对 z = (x² + y²)/2，中心点 (0, 0) 的面积倍数为 1。它在单位圆盘上方的整片面积是多少？',['恰好等于 π','严格大于 π','严格小于 π','恰好等于 √2π'],1,'想一想哪些点的两个偏导数会同时为零。','除原点外，J = √(1 + x² + y²) 处处大于 1。在任意离开原点的窄环上都有正的面积增量，不能用中心的倍数代替整片。'],
  ['区分密度与几何','在 z = x + y，0 ≤ x, y ≤ 1 上，面密度为 ρ = z。总质量的数值是多少？',['1','2','2√3','√3'],3,'先看平面面积放大了几倍，再对 x + y 积分。','将 z 换成 x + y，在单位正方形上的积分为 1。再乘处处相同的面积倍数 √3，质量为 √3。'],
- ['极坐标换元','在 z = (x² + y²)/2 的圆盘投影上，用极坐标计算曲面面积，dr dφ 前应乘什么？',['r√(1 + r²)','√(1 + r²)','r²√(1 + r²)','r'],0,'先写出底面面积，再从底面转到曲面。','水平面上 dx dy = r dr dφ。两偏导分别为 x 和 y，所以 J = √(1 + r²)。二者相乘才是曲面面积微元。']
+ ['极坐标换元','在 z = (x² + y²)/2 的圆盘投影上，用极坐标计算曲面面积，dr dθ 前应乘什么？',['r√(1 + r²)','√(1 + r²)','r²√(1 + r²)','r'],0,'先写出底面面积，再从底面转到曲面。','水平面上 dx dy = r dr dθ。两偏导分别为 x 和 y，所以 J = √(1 + r²)。二者相乘才是曲面面积微元。']
 ];
 let idx=0,answers=Array(5).fill(null);
 function quiz(){
@@ -236,14 +225,9 @@ graph('balance',(cam,m)=>{
  note('balance',[1,c,(m?1/18:1/12)+(c-a)**2],'颜色越深，单位面积材料越多。轴距质心 '+N(abs(a-c))+'，使转动惯量比最小值多 '+N((a-c)**2,5)+'。')
 });
 graph('jac',()=>{
- let s=val('shear'),h=val('stretch'),d=Math.min(W*.27,H*.27),P=(x,y)=>[W*.5+d*(x-.5),H*.5-d*y],T=(u,v)=>P(u+s*v,h*v);
- for(let i=-2;i<=4;i++){path([P(i/2,-1.56),P(i/2,1.56)],line,1);path([P(-1,(i-1)/2),P(2,(i-1)/2)],line,1)}
- path([P(0,0),P(1,0),P(1,1),P(0,1)],muted,1.4,null,[5,4],true);
- loop([T(0,0),T(1,0),T(1,1),T(0,1)]);
- for(let j=1;j<6;j++){let v=j/6;path([T(0,v),T(1,v)],blue,.9);path([T(v,0),T(v,1)],blue,.9)}
- path([P(s,0),P(s,h)],orange,1.4,null,[4,3]);arrow(T(0,0),T(1,0),blue,3,10);arrow(T(0,0),T(0,1),orange,3,10);
- txt('(s, h)',add(T(0,1),-15,h<0?16:-16),orange);txt('(1, 0)',add(T(1,0),10,h<0?-15:16),blue);dot(P(0,0),4,ink);
- note('jac',[h,abs(h),h===0?'退化':h>0?'保向':'反向'],h===0?'两条邻边落在同一直线上，整个正方形被压成了一条线段。':h<0?'有向高度为负，顺序翻转。原来的虚线方格面积为 1。':'灰虚线是原方形。只动错移，平行四边形的底和高都不变。')
+ const s=val('shear'),h=val('stretch');
+ twoPlanes(s,h);
+ note('jac',[h,abs(h),h===0?'退化':h>0?'保向':'反向'],h===0?'右图压成线段，不能再作一一换元。':'橙色标出同一小格变换前后的位置。左图面积为 1，右图面积为 '+N(abs(h))+'。'+(h<0?'定向翻转，面积仍取正值。':'水平错移只改变形状。'))
 });
 graph('polarcell',()=>{
  let r=val('inner'),dr=val('widthr'),a=val('arc')*rad,d=Math.min(W*.21,H*.204),p=(t,b)=>[W/2+d*t*cos(b),H/2-d*t*sin(b)];
@@ -283,7 +267,7 @@ function bowl(cam,m,cover=false){
  path([P([0,0,Z*h]),P([r,0,h*Z])],ink,1.7);dot(P([0,0,Z*h]),3,ink);
  txt('z = '+N(h),add(P([0,0,h*Z]),12,-16),ink,16);
  }
- if(!cover)note('bowl',[u,m?0:r,m?h:pi*r*r],m?'细柱位于正 x 半轴上，底端在 z = 0，顶端高度由抛物面给出。柱宽仅作示意。':'固定高度 z，截面由 x² + y² ≤ 1 − z 给出。垂直方向为便于观察略作放大。',m?['位置 r','下界','上界 / 柱高']:['位置 z','半径','截面面积'])
+ if(!cover)note('bowl',[u,m?0:r,m?h:pi*r*r],m?'细柱位于正 x 半轴上，底端在 z = 0，顶端高度由抛物面给出。柱宽仅作示意。':'蓝圈是整个立体的投影边界，橙色为这一高度的截面。竖轴略作放大。',m?['位置 r','下界','上界 / 柱高']:['位置 z','半径','截面面积'])
 }
 graph('bowl',bowl);
 function sectorCam(cam,m,cover=false){
@@ -309,8 +293,8 @@ function sphereDraw(cam,m,cover=false){
  path(samples(0,pi,80,v=>P(sp(a,v))),blue,2.2);
  path(circ(P,r,z),orange,2.3);path([[0,0,0],b,l].map(P),orange,2.1);
  path([P([0,0,0]),P(l)],muted,1.1,null,[3,3]);dot(P(b),5,orange);dot(P(l),3,ink);
- if(r>.46)txt('s sin θ',add(P(lerp(b,l,.5)),0,-14),ink,16);
- if(!cover)note('spherecell',[r,s,s*r],'纬圈半径等于 s sin θ。'+(r<.001?'在极点，所有方位角重合。':'经线所在的大圆半径为 s，橙色纬圈半径随极角而变。'))
+ if(r>.46)txt('r sin φ',add(P(lerp(b,l,.5)),0,-14),ink,16);
+ if(!cover)note('spherecell',[r,s,s*r],'纬圈半径等于 r sin φ。'+(r<.001?'在极点，所有方位角重合。':'经线所在的大圆半径为 r，橙色纬圈半径随极角而变。'))
 }
 graph('spherecell',sphereDraw,59,23);
 function through(cam,m){
@@ -368,7 +352,7 @@ function gradView(cam,m,cover=false){
  path([P(vadd(c,[-1,a],.56)),P(vadd(c,[1,-a],.56))],muted,1.4,null,[4,4]);
  let e=P(vadd(c,g,.34)),w=P(vadd(c,u,.68));arrow(P(c),e,blue,3,10);arrow(P(c),w,orange,2.8,10);txt('∇f',add(e,0,-14),blue,17);txt('u',lerp(P(c),w,1.23),orange);dot(P(c),4,ink)
  }
- if(!cover)note('grad',[g[0],2,d],(m?'立体图沿竖直方向压缩。两条箭头给出相应切向。':'虚线沿等高线切向。')+'此处最大上升率为 '+N(hypot(...g))+'，方向角约 '+N(Math.atan2(2,2*a)/rad,1)+'°。')
+ if(!cover)note('grad',[g[0],2,d],(m?'立体图的蓝箭头沿曲面切线，竖轴已压缩。':'蓝箭头为平面梯度，虚线沿等高线切向。')+'此处最大上升率为 '+N(hypot(...g))+'，方向角约 '+N(Math.atan2(2,2*a)/rad,1)+'°。')
 }
 graph('grad',gradView,35,38);
 function vectorPlot(m,k,isSpin){
@@ -435,10 +419,77 @@ function stokesDraw(cam,m,cover=false){
  path(samples(0,1,120,t=>P(f(t,1))),orange,3);
  for(let j=0;j<9;j++){let u=j/9;arrow(P(f(u-.01*s,1)),P(f(u+.01*s,1)),orange,3,10)}
  let o=[0,0,b];vect(P,o,[-p,0,1],orange,s*.59,'n',3);dot(P(o),4,orange);
- if(!cover)note('stokes',['π',m?'−π':'π',m?'−π':'π'],(m?'向下定向，从上看顺时针。':'向上定向，从上看逆时针。')+'仅改变隆起量，边界逐点不动。改变斜率会移动空间边界，水平投影仍是同一圆。')
+ if(!cover)note('stokes',['π',m?'−π':'π',m?'−π':'π'],(m?'向下定向，从上看顺时针。':'向上定向，从上看逆时针。')+'橙线是空间边界。只改隆起量，它位置不变。斜率改变时，空间边界改变，投影圆不变。')
 }
 graph('stokes',stokesDraw,33,24);
-if(page!==3)register('hero',c=>[drawHero,cc=>sphereDraw(cc,0,true),cc=>bowl(cc,0,true),drawHero,cc=>tube(cc,0,true),cc=>gradView(cc,1,true),cc=>stokesDraw(cc,0,true)][page](c),[37,58,29,37,91,34,40][page],[23,28,26,23,20,35,22][page]);
+// Draw midpoint columns above the same horizontal square as the sampling view.
+function columnModel(cam,n,cx,cy,wide,tall,rise,wire,focus){
+ const z=(x,y)=>.39*weight(x,y), corners=[...rect(0,0,1,1,flat),...rect(0,0,1,1,z)];
+ const q=camera(cam.a,cam.e,1,0,0),pts=corners.map(q);
+ const lo=i=>Math.min(...pts.map(v=>v[i])),hi=i=>Math.max(...pts.map(v=>v[i]));
+ const scale=Math.min(wide/(hi(0)-lo(0)),tall/(hi(1)-lo(1)));
+ const proj=camera(cam.a,cam.e,scale,cx-scale*(hi(0)+lo(0))/2,cy-scale*(hi(1)+lo(1))/2);
+ const h=1/n,az=cam.a*rad;
+ const tiles=quads(n,n,(i,j)=>{
+  const x=i*h,y=j*h,m=x+h/2,l=y+h/2,height=z(m,l)*rise;
+  return {i,j,m,l,height,b:rect(x,y,h,h,flat),t:rect(x,y,h,h,()=>height),d:proj.depth([m,l,0])}
+ }).sort((a,b)=>a.d-b.d);
+ const hot=focus?tiles.find(cell=>cell.i===2&&cell.j===0):null;
+ const width=n>10?.45:wide>300?1.1:.75;
+ for(const cell of tiles){
+  const {b,t,m,l,height}=cell,selected=cell===hot;
+  const front=cos(az)>0?1:3,side=sin(az)>0?2:0;
+  if(height>.0001)for(const edge of [front,side]){
+   const other=(edge+1)%4;
+   loop([b[edge],b[other],t[other],t[edge]].map(proj),night?'#204582':'#d5ebff',selected?(edge===front?'#e67e15':'#ffad37'):(edge===front?'#225ac0':'#3b83ea'),width)
+  }
+  const shade=weight(m,l);
+  loop(t.map(proj),night?'#b3d8ff':'#edf7ff',selected?'#ffd57a':'hsl('+(222-9*shade)+',92%,'+(54+8*shade)+'%)',width);
+ }
+ if(wire){
+  for(let j=0;j<=6;j++)for(let dir of [false,true]){
+   const a=j/6;
+   path(samples(0,1,24,b=>proj(dir?[a,b,z(a,b)]:[b,a,z(b,a)])),night?'#bbdcffbb':'#0c4199ae',.85)
+  }
+ }else{
+  for(let [axisName,end] of [['x',[1.14,0,0]],['y',[0,1.14,0]]]){
+   let start=proj([0,0,0]),p=proj(end),tip=proj(end.map(k=>k*1.075));
+   if(cam.a< -90&&cam.a> -180){arrow(start,p,muted,1.4);txt(axisName,tip,ink,18)}
+  }
+  if(hot)dot(proj([hot.m,hot.l,hot.height]),3.5,'#b85b00')
+ }
+}
+function drawColumnsHero(cam){columnModel(cam,7,W*.52,H*.46,W*.74,H*.77,1-state.demo,false,true)}
+function stackSeries(){
+ const w=W/3;
+ [2,8,16].forEach((n,j)=>columnModel({a:-130,e:26},n,(j+.5)*w,H*.49,w*.89,H*.91,1,true,false))
+}
+// The parameter square and its image have independent axes, drawn at the same scale.
+function twoPlanes(s,h,cover=false){
+ const d=Math.min(W*(cover?.22:.19),H*(cover?.32:.233));
+ const base=H*(cover?.76:.52),o1=W*.24-d/2,o2=W*.72-(1+s)*d/2;
+ const A=(u,v)=>[o1+u*d,base-v*d],B=(x,y)=>[o2+x*d,base-y*d];
+ const map=(u,v)=>B(u+s*v,cover?v*(1+u*u):v*h);
+ const n=cover?9:5;
+ for(const [P,T,i,j] of [[A,A,'u','v'],[B,map,'x','y']]){
+  const xr=P===A?1.17:Math.max(1,s+1)+.16,yr=P===A?1.21:cover?2.13:Math.max(.25,h)+.22;
+  arrow(P(-.12,0),P(xr,0),muted,1.3);arrow(P(0,-.12),P(0,yr),muted,1.3);
+  txt(i,add(P(xr,0),6,13),ink,17);txt(j,add(P(0,yr),-11,-2),ink,17);
+  for(let a=0;a<n;a++)for(let b=0;b<n;b++){
+   const u=a/n,v=b/n,r=1/n,sel=a===Math.floor(.65*n)&&b===Math.floor(.5*n);
+   const poly=[...samples(u,u+r,cover?4:1,t=>T(t,v)),...samples(u+r,u,cover?4:1,t=>T(t,v+r))];
+   loop(poly,sel?orange:cover?'#bbdeff':blue,sel?'#ffb34b':cover?'hsl('+(221-13*u)+',85%,'+(51+18*v)+'%)':'#448df133',sel?1.7:.95)
+  }
+  txt(P===A?'参数域 G':'原区域 D',[W*(P===A?.24:.72),cover?H*.9:H*.06],ink,W<450?14:17,'center','bold')
+ }
+ if(!cover){
+  path([B(s,0),B(s,h)],orange,1.6,null,[4,4]);if(h||s)arrow(B(0,0),B(s,h),orange,2.6);
+  dot(B(s,h),3.5,orange);txt('(s, h)',add(B(s,h),s<0?-12:12,h<0?16:-15),orange,15);
+ }
+}
+
+if(page===0)register('stacks',stackSeries);
+if(page!==3)register('hero',c=>[drawColumnsHero,()=>twoPlanes(0,1,true),cc=>bowl(cc,0,true),drawHero,cc=>tube(cc,0,true),cc=>gradView(cc,1,true),cc=>stokesDraw(cc,0,true)][page](c),[-129,58,29,37,91,34,40][page],[27,28,26,23,20,35,22][page]);
 
 
 graph('warped',(cam,m)=>{
@@ -457,7 +508,7 @@ graph('warped',(cam,m)=>{
  arrow(P(-.03,0),P(1.1,0),muted);arrow(P(0,-.05),P(0,3.28),muted);
  txt('x',add(P(1.1,0),8,10));txt('y',add(P(0,3.28),-12,0));txt('1',add(P(1,0),0,14),ink,15);
  txt('1',add(P(0,1),-11,0),ink,15);txt('y = 1 + kx²',add(f(.61,1),-36,-24),ink,16);
- note('warped',[n,N(mid,6),N(abs(1+k/3-mid),6)],'真实面积为 '+N(1+k/3,5)+'。'+(m?'虚线标出原来的上边界。每一小片用自己的中心点做线性近似。':'每一列越靠右，纵向拉伸越强。将 k 调到 0 可以消除所有变形。'))
+ note('warped',[n,N(mid,6),N(abs(1+k/3-mid),6)],'真实面积为 '+N(1+k/3,5)+'。'+(m?'虚线标出原来的上边界。每一小片用自己的中心点做线性近似。':'图中纵轴是位置 y。颜色用来区分列，和面密度无关。'))
 });
 
 graph('bounds',(cam,m)=>{
@@ -535,7 +586,7 @@ const predictions={
  bowl:['水平切到 z = 0.75，截面半径是多少？',['0.5','0.25','0.75'],0,'面方程给出的是半径的平方。','半径平方为 1 − 0.75，开方得 0.5。'],
  cylcell:['扇环底面固定，柱高变到原来的三倍。体积会怎样？',['不变','变为九倍','变为三倍'],2,'竖直坐标的改变没有影响底面上的两条边。','体积等于底面积乘高。半径只来自绕轴的那一条弧。'],
  bounds:['在 z = 1.5 处截一刀，哪张面限制截面半径？',['圆锥','抛物面','两者一起'],1,'分别写出两张面对半径给出的界，再选更小的一个。','圆锥允许走到 1.5，抛物面只允许走到 √0.5。'],
- spherecell:['保持距离 s 和角增量，从赤道移到极角 30°，体积因子怎样变？',['减半','不变','加倍'],0,'经线尺度不变，改变的是纬圈半径。','sin 30° = 1/2，纬圈方向的微小弧长减半。'],
+ spherecell:['保持距离 r 和角增量，从赤道移到极角 30°，体积因子怎样变？',['减半','不变','加倍'],0,'经线尺度不变，改变的是纬圈半径。','sin 30° = 1/2，纬圈方向的微小弧长减半。'],
  normal:['把面积固定的纸片从水平位置倾斜 60°，水平投影面积还剩多少？',['全部','一半','两倍'],1,'这次固定的是纸片的实际面积。','水平投影等于实际面积乘法向与竖直方向夹角余弦的绝对值。'],
  through:['竖直流速为 1，水平流速为 0，取上侧。加大网面斜率，通量会怎样变？',['增大','减小','不变'],2,'把面积倍数和法向的竖直分量分开写，再相乘。','面积倍数为 J，法向分量为 1/J，乘积恒为 1。'],
  tube:['水绕轴旋转时，把外法向换成内法向，侧面通量是多少？',['仍是 0','变成 −4π','变成 4π'],0,'观察蓝箭头相对圆柱侧面的方向。','绕轴水流沿圆柱切向，两种法向都与它垂直。'],
@@ -563,13 +614,12 @@ function addPredictions(){
     div.classList.toggle('right',key===i);
     feedback.textContent=(key===i?'答对了。'+exp:''+hint)
   });
-  const item=figs.find(f=>f.fig.contains(cv));
-  if(item){item.at.after(div);item.at=div}
+  cv.closest('figure.lab')?.before(div)
  }
 }
 addPredictions();
 
-layout();track();document.fonts.ready.then(redraw);
+track();document.fonts.ready.then(redraw);
 function resumePosition(){
  let el=location.hash?$(location.hash.slice(1)):null;
  if(el&&el.tagName==='DETAILS')el.open=true;

@@ -1,0 +1,14 @@
+@import url("change.css");
+.recall-line{border-left:3px solid var(--blue);padding-left:1em;color:var(--ink);margin:1.4em 0}
+.map-fig .soft-fill{fill:var(--geo-under);stroke:none}
+.map-fig .mark{fill:var(--geo-top);stroke:none}
+.map-fig .alt{stroke:var(--geo-orange);fill:none;stroke-width:2;stroke-dasharray:5 4}
+.map-fig .ghost{stroke:var(--geo-fine);fill:var(--geo-under);fill-opacity:.42;stroke-width:1.3}
+.map-fig text.vec{font-weight:700}
+.map-fig .fine{font-size:14.5px}
+.map-fig svg path{stroke-linecap:round}
+.map-fig .math{font-family:LM,math}
+.map-fig .map-panels>div{display:flex;flex-direction:column;justify-content:flex-start}
+.map-fig .map-panels>div small{margin-top:auto}
+.map-fig.map-trio .map-panels>div{display:block}
+@media(max-width:706px){.map-fig.map-trio .map-panels>div{display:grid}.map-fig.map-trio .map-panels>div small{margin:0}}
